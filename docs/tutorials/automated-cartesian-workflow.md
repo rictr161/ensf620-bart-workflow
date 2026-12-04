@@ -36,6 +36,9 @@ are not supported routes.
 
 ## Start from a clean terminal
 
+For setup requirements and environment records, see the
+[environment documentation](../../environment/README.md).
+
 The following paths match the recorded local macOS environment and preserved
 synthetic preparations. Change `REPO` if your checkout is elsewhere, and use a
 new `RUNS_ROOT` if you have already used the destinations below. The Python
@@ -349,7 +352,7 @@ For a result previously calculated on ARC, the operator may use the viewer
 locally on an authorized local copy of its BART pair; this does not require
 an interactive GUI on ARC. Ricardo reports a successful local review of the
 downloaded pair from the single ARC run documented in the
-[environment validation results](../environment-validation-results.md). This
+[environment validation results](../../results/environment-validation/environment-validation-results.md). This
 case-specific report does not verify general ARC compatibility.
 
 ## Acquired data and ARC
@@ -360,7 +363,7 @@ information, channel layout, sensitivity-map requirements, and effective
 reconstruction parameters. Do not infer a mask or trajectory from an
 acceleration factor alone. Ricardo's reported acquired-data cases, including
 the one ARC script configuration, are documented separately in the
-[environment validation results](../environment-validation-results.md); they
+[environment validation results](../../results/environment-validation/environment-validation-results.md); they
 do not establish general support for other acquisitions.
 
 The `manual-cartesian-3d-cs` profile reflects the reviewed synthetic example;

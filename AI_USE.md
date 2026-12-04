@@ -1,18 +1,74 @@
 # AI Use Record
 
-This file records material AI assistance, the information used, review decisions
-and the evidence available for each activity. The entries describe what was known
-at their respective checkpoints. Current project status is summarized in the
-[README](README.md#current-status); AI access and authority are defined by the
+This file records material AI assistance, human review, and the evidence
+available for each activity. Historical paths and status statements describe
+their respective checkpoints. Current project information is in the
+[README](README.md); access and authority are defined by the
 [accepted contract](docs/DATA_CONTRACT.md) and its
 [decision register](docs/DATA_CONTRACT_DECISIONS.md). Collaboration guidance is
-maintained in the [Copilot instructions](.github/copilot-instructions.md) and
+in the [Copilot instructions](.github/copilot-instructions.md) and
 [handoff](docs/copilot-handoff.md).
 
-Entries use the same eight fields and are ordered by record date, newest first.
-A consolidation date can cover earlier activities. Entries with the same date do
-not establish an execution order. The blank form at the end is a template, not
-an activity record.
+## Material assistance and human verification
+
+| Participant or tool | Project role |
+|---|---|
+| GitHub Copilot | Proposed and implemented workflow code and repository documentation under review. |
+| ChatGPT | Reviewed proposals and code, explained BART operations, and prepared supporting scripts, guidance, documentation, and evidence summaries. |
+| Ricardo | Decided scope and scientific settings, reviewed changes, executed local and ARC commands, inspected outputs, and supplied execution records. |
+
+Verification included source review, the
+[independent synthetic 2D NumPy check](results/familiarization-2d-20261023/README.md),
+structural checks, manual–automated output comparisons, and review of stage
+records and figures. The [task record](tasks/tasks-bart-reconstruction-workflow.md)
+identifies the methods, reported outcomes, and limits. This summary does not
+replace the activity-specific attribution below; verification was bounded to
+the documented cases.
+
+Entries are ordered by record date, newest first. A consolidation date can
+cover earlier activities; entries with the same date do not establish execution
+order. The blank form at the end is a template.
+
+## 2026-12-03 — Repository documentation cleanup
+
+**Date:** Consolidated on 2026-12-03 from the repository review and successive
+cleanup steps in this conversation.
+
+**Tool/model and access mode:** ChatGPT through the web interface, using
+document-handling tools and reviewer agents. Copilot did not perform this
+cleanup. Exact model identifiers for the complete cleanup were not recorded.
+
+**Inputs:** Ricardo's supplied repository ZIP, cumulative replacement documents,
+reported file moves and confirmations, and his clarification that access to the
+subject 3D CS data in BART format began on 2026-10-25.
+
+**Assistance and affected files:** ChatGPT prepared replacement Markdown and
+move/removal instructions for folder READMEs, selected `docs/` records,
+`.github/copilot-instructions.md`, the PRD and task list, result documentation,
+and `.gitignore`. Ricardo applied changes manually and confirmed the preceding
+steps. This entry updates `AI_USE.md`.
+
+**Corrections and decisions:** Results were grouped under `results/`; redundant
+notes and empty directories were removed. Navigation and stale implementation
+status were updated while preserving requirements, parameters, recorded
+outcomes, and historical attribution. The input-access clarification remains
+owner-reported and does not establish additional data-use permissions.
+
+**Execution and evidence:** Document-handling tools inspected supplied files,
+prepared replacements, compared text, and checked relative links and anchors.
+No project scripts, BART, reconstruction or measurement runs, installations,
+or Git operations were executed by the assistant during this cleanup.
+
+**Review and related revision:** Ricardo reviewed successive steps and reported
+applying the preceding replacements. Assistant reviews checked wording,
+implementation correspondence, links, and preservation of requirements and
+results. No commit or tag for this cleanup has been supplied; historical
+checkpoint hashes are not presented as the final grading version.
+
+**Limitations:** Review used the supplied repository snapshots and replacement
+documents, including the updated ZIP. The live Mac workspace and remote
+publication were not directly accessed. This documentation work adds no
+reconstruction or scientific validation evidence.
 
 ## 2026-11-26 — Final delivery evidence consolidation
 
@@ -1120,9 +1176,9 @@ came from Ricardo's terminal output.
 **Review and related revision:** Ricardo authorized the successive blocks and
 requested this consolidated entry. His supplied terminal output records the
 earlier publication of `planning/ai-dev-tasks` at `d59ff7d`, with the message
-`docs: align documentation and standardize AI use records`; the
-[publication checkpoint](docs/open-questions.md#supplied-publication-checkpoint)
-records the evidence and its limits. The earlier documentation-alignment entry
+`docs: align documentation and standardize AI use records`. The then-existing
+`docs/open-questions.md` section “Supplied publication checkpoint” recorded that
+evidence and its limits. The earlier documentation-alignment entry
 remains a record of what was known before that output. No later command output
 establishes the applied diff, commit or publication for this follow-up round.
 This entry is prepared for Ricardo's review.
@@ -1192,8 +1248,9 @@ remote repository.
 
 **Review and related revision:** Ricardo authorized successive blocks and supplied
 corrections during the conversation. This rewritten record is prepared for his
-review. The source commit and owner-reported branch context are documented in the
-[supplied Git checkpoint](docs/copilot-handoff.md#repository-checkpoint-supplied-by-ricardo).
+review. The source commit and owner-reported branch context were recorded in the
+then-existing “Repository checkpoint supplied by Ricardo” section of
+`docs/copilot-handoff.md`.
 Application of the prepared patches, later commits and publication were not
 established through supplied command output.
 

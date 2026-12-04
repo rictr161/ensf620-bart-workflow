@@ -1,94 +1,80 @@
-# Fully Sampled Synthetic 2D Fourier Comparison
+# Synthetic 2D Fourier comparison
 
-## Scope
+Compare BART and an independent NumPy inverse Fourier reconstruction using
+a fully sampled, single-channel, 64 × 64 synthetic image. All remaining
+BART dimensions must be one.
 
-Learn BART command/file conventions and compare an independent inverse against a
-known image. The case is 64 × 64, single-channel, fully sampled, with all remaining
-dimensions one. It involves no scanner data, coil calibration, CS or GE extraction.
+## Requirements
 
-## Observed procedure
+BART must be available as `bart` on `PATH`. Activate a Python environment
+with NumPy; Matplotlib is needed only for the figures.
 
-Within a new run folder:
+See [environment documentation](../../environment/README.md).
 
-```bash
-bart phantom -x 64 reference
-bart fft -u 3 reference kspace
-bart fft -i -u 3 kspace reconstruction
-bart nrmse -S reference reconstruction > nrmse.txt
-```
+## Run the check
 
-Bitmask 3 selects array axes 0 and 1, not a 3D acquisition. The transforms were
-centered and unitary. The header reports
-`64 64 1 1 1 1 1 1 1 1 1 1 1 1 1 1`. BART NRMSE was `1.442448e-07`.
-
-The independent checker reads complex64 data in Fortran order and converts to
-complex128 for computation/comparison. It checks dimensions, byte count, finite
-values and the nonzero reference norm. It does not invoke BART. Its inverse is:
-
-```python
-np.fft.fftshift(
-    np.fft.ifft2(np.fft.ifftshift(kspace, axes=(0, 1)),
-                 axes=(0, 1), norm="ortho"),
-    axes=(0, 1),
-)
-```
-
-This convention is recorded for the even-sized 64 × 64 fixture, not all possible
-shapes/acquisitions. No fitted scale or phase adjustment is used. In each reported
-"A vs B" relative error, B supplies the norm in the denominator.
-
-## Proposed repository reproduction
-
-The two scripts are now included in `scripts/`. This route has **not yet been
-checked from the assembled repository or a clean checkout**. Execute the commands
-in reviewed steps and stop at the first error; never overwrite the original run.
-
-From the repository root, activate the existing practice environment:
+From the repository root, create a new working directory under your home
+directory:
 
 ```bash
-REPO="$PWD"
-source "$HOME/bart-learning/.venv/bin/activate"
-export BART_TOOLBOX_PATH="$HOME/software/bart-1.0.00"
-export PATH="$BART_TOOLBOX_PATH:$PATH"
-RUN_DIR="$HOME/bart-learning/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
-mkdir "$RUN_DIR" && cd "$RUN_DIR"
+CHECK_REPO="$PWD"
+CHECK_RUN="$(mktemp -d "$HOME/bart-fourier-check.XXXXXX")" &&
+cd "$CHECK_RUN"
 ```
 
-Confirm the directory, then run and check each command:
+After that succeeds, generate the reference, reconstruct it, and run the
+independent comparison. The commands stop at the first failure:
 
 ```bash
-date -u "+%Y-%m-%dT%H:%M:%SZ" > started-utc.txt
-bart version -V > bart-build.txt
-bart phantom -x 64 reference
-bart fft -u 3 reference kspace
-bart fft -i -u 3 kspace reconstruction
-bart nrmse -S reference reconstruction > nrmse.txt
-python "$REPO/scripts/check_fourier_numpy.py"
+date -u "+%Y-%m-%dT%H:%M:%SZ" > started-utc.txt &&
+bart version -V > bart-build.txt &&
+bart phantom -x 64 reference &&
+bart fft -u 3 reference kspace &&
+bart fft -i -u 3 kspace reconstruction &&
+bart nrmse -S reference reconstruction > nrmse.txt &&
+python "$CHECK_REPO/scripts/check_fourier_numpy.py"
 ```
 
-Use the **new folder name printed by the checker** in the plotting command, not the
-historical folder label. The command template is:
+Bitmask `3` selects array axes 0 and 1. The transforms are centered and
+unitary.
 
-```text
-python /absolute/path/to/repository/scripts/visualize_synthetic.py NEW_CHECK_DIRECTORY
+The [NumPy checker](../../scripts/check_fourier_numpy.py) reads
+`reference`, `kspace`, and `reconstruction` from the current directory.
+It checks dimensions, binary sizes, and finite values. Stored `complex64`
+arrays are read in Fortran order and converted to `complex128`.
+
+Its inverse uses NumPy `ifft2` with `norm="ortho"` and centered shifts on
+axes 0 and 1. It reports full-complex relative L2 errors for:
+
+- BART versus reference.
+- NumPy versus reference.
+- BART versus NumPy.
+
+The second named array supplies the denominator norm. No fitted scaling,
+phase correction, or numerical acceptance threshold is applied.
+
+The checker prints the new `numpy-check-...` directory containing
+`comparison.txt` and `reconstruction_numpy.npy`.
+
+## Optional figures
+
+Remain in the same working directory. Replace `NUMPY_CHECK_DIRECTORY`
+with the directory printed by the checker:
+
+```bash
+python "$CHECK_REPO/scripts/visualize_synthetic.py" "NUMPY_CHECK_DIRECTORY"
 ```
 
-Retain original reports and statuses. Missing outputs, exceptions and non-finite
-values are not success. The current script measures errors without a numerical
-acceptance threshold. A fresh installation also needs the recorded dependencies.
+The script saves five PNG figures and `plot-info.txt` in a new
+`figures-...` subdirectory within that check directory. It displays the
+reference, k-space, both reconstructions, and the NumPy–reference residual
+without opening a graphical window.
 
-## Interpretation and limits
+## Evidence and limits
 
-Observed errors were about 1e-7, without a formal pass/fail tolerance. Precision
-differs between calculations; the smaller NumPy error is not a general ranking.
-Magnitude figures alone do not establish equality of complex arrays.
+The [recorded results](../../results/familiarization-2d-20261023/README.md)
+come from the original local exercise, which predates the repository.
+A clean-checkout rerun of this exact procedure is not documented.
 
-This is an independent inverse on BART-generated k-space, not an independent
-analytical generator or verification of experimental orientation. Generalization
-requires further reviewed fixtures and failure cases; they were not executed here.
-
-The original run predates this project's first commit. Do not claim it ran from
-that commit retroactively. Imports are now present; review, commit and rerun from
-a recorded revision to establish repository-linked reproduction evidence.
-
-See [observed evidence](../../results/familiarization-2d-20261023/README.md).
+This check covers the specified synthetic fixture. It does not establish
+correct orientation or reconstruction quality for acquired data.

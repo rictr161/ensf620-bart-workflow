@@ -1,16 +1,20 @@
-# Proposed Python Automation Behavior
+# Python Automation Behavior and Verification Record
 
-**Status:** Behavior consolidated after Task 7.3; FR-32 approved in Task 7.5  
-**Scope:** Task 7.2, derived from the reviewed manual Cartesian 2D, Cartesian 3D,
-and Cartesian 3D compressed-sensing procedures
+**Status:** Implemented within the documented Cartesian scope; reported
+verification is summarized in Sections 11–14.
 
-This document derives observable workflow behavior from the reviewed manual
-procedures and the applicable requirements in the
-[product requirements document](../tasks/prd-bart-reconstruction-workflow.md).
-It is not an execution record or an architecture specification. The first
-implementation block is documented separately in
-[`src/bart_workflow.py`](../src/bart_workflow.py). Module structure, function
-signatures, configuration formats, and further defaults remain open.
+This document preserves the behavior decisions reviewed in Tasks 7.2–7.5 and
+the reported evidence from Tasks 7–8. The requirements are recorded in the
+[PRD](../tasks/prd-bart-reconstruction-workflow.md). The
+[operator guide](./tutorials/automated-cartesian-workflow.md) documents the
+current interface, supported inputs, settings, and outputs; the implementation
+is in [`src/bart_workflow.py`](../src/bart_workflow.py).
+
+The reviewed design considered broader acquisition metadata and later map
+visualization. Their implementation limits are identified below. Reported
+execution evidence is distinct from design decisions and does not establish
+exhaustive validation. Original local run logs and BART data are not bundled
+with this record.
 
 ## 1. Requirements and source procedures
 
@@ -39,8 +43,8 @@ The behavior below is bounded by these requirements:
 For the December 1, 2026 delivery, Cartesian 2D CS is outside the agreed
 scope, following Ricardo's 2026-11-23 decision superseding its earlier
 inclusion. It may be considered as a future extension without an implementation
-commitment. Multiple ESPIRiT map-set support is a separate unresolved
-capability; radial remains out of scope.
+commitment. The implementation supports exactly one ESPIRiT map set;
+multiple map sets and radial reconstruction are outside its supported scope.
 
 The source procedures are [manual Cartesian 2D](./tutorials/manual-cartesian-2d.md),
 [manual Cartesian 3D](./tutorials/manual-cartesian-3d.md), and
@@ -73,15 +77,16 @@ sensitivity origin are separate declarations and checks. The workflow must
 allow a Cartesian 2D or Cartesian 3D declaration and check it against the
 input axes and other supplied information. It must not infer that a stack of
 2D slices is a spatial 3D acquisition, or infer a trajectory from dimensions.
-For the December delivery, CS is supported for Cartesian 3D only; Cartesian
-2D CS remains outside scope. A missing CS selection must not silently select a
-simple FFT for every multichannel or undersampled input.
+CS is supported for Cartesian 3D only. The operator selects it explicitly;
+the FFT routes require fully sampled, single-channel input. The current entry
+checks array structure but cannot establish trajectory, full sampling, or
+acquisition semantics from the header alone.
 
-For some acquisitions Ricardo knows the linear acceleration factor used during
-acquisition. That factor must be representable as explicit acquisition
-information, with its meaning and the axes to which it applies stated. It is
-distinct from an effective acceleration calculated from an observed sampling
-pattern. The factor alone does not determine which positions were acquired.
+A known acquisition acceleration factor and its applicable axes belong in the
+acquisition record. The design considered this metadata, but the current CLI
+and configuration object have no nominal-acceleration field. It is distinct
+from effective acceleration calculated from a sampling pattern and cannot
+identify which positions were acquired.
 
 Sampling-mask generation in the synthetic CS preparation is distinct from
 representing sampling in already acquired data. For CS reconstruction, the
@@ -121,11 +126,10 @@ CS case.
 
 ### Portability objective
 
-The same automation code should be usable in Ricardo's local environment and
-on ARC, with compatible dependencies and environment-specific configuration.
-The code may be transferred through the repository or through a distribution
-that preserves the required modules and resources; the concrete distribution
-format remains open.
+The same automation code is intended for local use and ARC with compatible
+dependencies and environment-specific configuration. The
+[operator guide](./tutorials/automated-cartesian-workflow.md) documents paths
+and invocation from a repository checkout and links to the environment records.
 
 Input, output, and executable paths must be configurable and must not depend on
 Ricardo's Mac directory structure. Python, its dependencies, and BART must be
@@ -143,17 +147,18 @@ After k-space validation and before any reconstruction operation, it queries
 that executable with `version -V`; the command, exit code, response, and required
 `bart-version.log` are associated with the `runtime-environment` stage.
 Matplotlib's version is recorded only when the optional figure branch imports
-it. This remains a portability objective pending execution verification on
-ARC; it does not claim that ARC compatibility has been tested. Packaging,
-installation, and launch details remain open.
+it. Ricardo subsequently reported a local environment check and one ARC Slurm
+reconstruction. Their scope and evidence limits are documented in the
+[environment validation results](../results/environment-validation/environment-validation-results.md).
+These reports do not establish general cross-platform compatibility.
 
 ## 3. Single non-interactive workflow entry
 
-The automation should expose one non-interactive entry that receives readable
-configuration and organizes the complete requested process. Without fixing a
-future CLI or configuration format, its stages should be distinguishable as:
+The implementation exposes `run_reconstruction(ReconstructionConfig(...))`
+and a terminal entry in `src/bart_workflow.py`. They organize the supported
+process through conditional stages:
 
-1. inspect the declared dimensionality, trajectory, inputs, sampling
+1. inspect the declared dimensionality, prepared Cartesian inputs, sampling
    information, and sensitivity source;
 2. after successful k-space inspection, record the runtime environment and
    query the configured BART executable with `version -V`; preserve the
@@ -193,12 +198,12 @@ to estimate maps with `ecalib`. Calibration requires suitable calibration data
 and reviewed calibration parameters; it must not be assumed valid merely
 because a k-space input exists. The number of acquired channels must be kept
 distinct from the number of ESPIRiT map sets produced or selected for
-reconstruction. Generated maps must be preserved, and the run record must
-identify which map set or sets were actually used.
+reconstruction. Generated maps are preserved and associated with the run;
+the implemented route accepts exactly one map set.
 
-Later visualization of sensitivity maps is an independent operation. It must
-read preserved maps, not repeat calibration or reconstruction, and must support
-saved, non-interactive output without windows in ARC jobs.
+Later sensitivity-map visualization was considered as a separate operation
+using preserved maps. A dedicated map viewer or map-figure command is not
+implemented.
 
 ## 4. Case behavior matrix
 
@@ -209,12 +214,13 @@ used to prepare or evaluate a case.
 |---|---|---|---|---|---|---|
 | Cartesian 2D, fully sampled FFT route | Prepared fully sampled `kspace` BART pair; a preserved reference may be retained separately for evaluation. | Declared 2D dimensionality coherent with input axes; compatible pair, supported dimensions for the reviewed fixture, expected complex data, finite values, and readable input. | Centered unitary inverse `fft` over axes 0 and 1 (`-i -u 3`). | Spatial dimensionality, Cartesian trajectory, k-space input, sampling status, transform settings, output location, and reviewed channel conditions. | Separate reconstruction BART pair and stage-by-stage execution record. | Saved reconstruction figure; later reference comparison. |
 | Cartesian 3D, fully sampled FFT route | Prepared fully sampled 3D `kspace` BART pair; a preserved reference may be retained separately for evaluation. | Declared 3D dimensionality coherent with input axes; compatible pair, supported dimensions for the reviewed fixture, expected complex data, finite values, and readable input. | Centered unitary inverse `fft` over axes 0, 1, and 2 (`-i -u 7`). | Spatial dimensionality, Cartesian trajectory, k-space input, sampling status, transform settings, output location, and reviewed channel conditions. | Separate reconstruction BART pair and stage-by-stage execution record. | Saved slice figure; later reference comparison. |
-| Cartesian 3D CS route | Prepared k-space BART pair, explicit valid sampling representation, and compatible sensitivity maps or reviewed calibration input. The reference is used for evaluation; `kspace_full` is not required for acquired-data reconstruction. | Declared dimensionality and axes, Cartesian trajectory, pair readability, finite values, valid sampling representation, sensitivity-map compatibility, and correspondence among data, sampling, and maps. | `pics` with the selected CS behavior translated to relevant BART settings. | Spatial dimensionality, Cartesian trajectory, CS selection, sampling provenance, known acquisition acceleration when available, sensitivity origin, map-set selection, reconstruction settings, and output location. Manual values are case-specific. | Separate reconstruction BART pair, preserved maps, and stage-by-stage execution record identifying maps used. | Saved reconstruction and map figures; later reference comparison. |
+| Cartesian 3D CS route | Prepared k-space BART pair, explicit valid sampling representation, and compatible sensitivity maps or reviewed calibration input. The reference is used for evaluation; `kspace_full` is not required for acquired-data reconstruction. | Declared dimensionality and axes, Cartesian trajectory, pair readability, finite values, valid sampling representation, sensitivity-map compatibility, and correspondence among data, sampling, and maps. | `pics` with the selected CS behavior translated to relevant BART settings. | Spatial dimensionality, Cartesian trajectory, CS selection, sampling provenance, known acquisition acceleration when available, sensitivity origin, map-set selection, reconstruction settings, and output location. Manual values are case-specific. | Separate reconstruction BART pair, generated maps when calibration is requested, and stage-by-stage execution record identifying maps used. | Saved reconstruction figure; later reference comparison. |
 
-The matrix describes behavior derived from the reviewed examples, not unrestricted
-support for every BART array shape, acquisition convention, mask encoding, or
-coil configuration. The compatibility boundary for each implementation must be
-reviewed before it is treated as supported.
+The matrix records the reviewed case requirements. Cartesian trajectory is a
+scope assumption; it is not a selectable CLI option. Known acquisition
+acceleration is external metadata. Supported array shapes and configuration
+options are defined in the operator guide; this matrix does not establish
+compatibility with every acquisition convention, mask, or coil arrangement.
 
 ## 5. Input inspection
 
@@ -242,19 +248,18 @@ a base path and is limited to a 64 × 64 × 64 fixture, trailing singleton axes,
 and the documented storage conditions. The fixed catalog of recognized pair
 labels belongs to that script's CLI `pair` argument, not to the
 `read_bart_3d` function's base-path reader. These limitations must not be
-presented as proof that all compatible BART inputs have been covered, nor
-should the future workflow silently generalize them.
+presented as proof that all compatible BART inputs have been covered.
 
-The reviewed dimensions and one-channel conditions are properties of the tested
-synthetic cases. They are not universal restrictions unless a later compatibility
-decision adopts them. Conversely, dimensions alone must not be treated as proof
-of acquisition semantics, sampling history, or suitable reconstruction
-parameters.
+The workflow uses `read_bart_array`, which reads header-defined dimensions
+without imposing the fixtures' fixed size. Route checks restrict FFT to
+single-channel inputs and CS to the supported 3D layout with one map set.
+Dimensions alone do not establish acquisition semantics, sampling history, or
+suitable reconstruction parameters.
 
 The declared spatial dimensionality must be checked against the selected axes
 and the supported input representation. This check must not equate a 2D slice
-stack with a spatial 3D acquisition. Trajectory and CS selection are separate
-configuration facts and are not determined by the header alone.
+stack with a spatial 3D acquisition. The operator is responsible for the
+Cartesian acquisition assumption and explicit CS selection.
 
 ## 6. Explicit configuration and observable information
 
@@ -263,21 +268,21 @@ configuration facts and are not determined by the header alone.
 | Declared array dimensions and trailing axes | Read or checked directly | Obtained from the BART header and checked against the selected supported compatibility conditions. It describes stored array structure, not acquisition meaning. |
 | Presence, readability, binary size, data representation, and finiteness | Read or checked directly | Established from the `.hdr`/`.cfl` pair and the supported reader/checker. These are input-integrity facts, not quality results. |
 | Spatial dimensionality and corresponding input axes | Explicit configuration, then checked | Ricardo must declare 2D or 3D; the workflow checks coherence with the input axes and does not infer a 3D acquisition from a stack of 2D slices. |
-| Trajectory | Explicit configuration | Cartesian is the current supported scope. Dimensions do not establish trajectory. Radial support is a future extension, not a current behavior. |
+| Trajectory | Acquisition information and scope assumption | Only Cartesian inputs are supported. The CLI has no trajectory option, and dimensions do not establish trajectory. |
 | CS selection | Explicit configuration | For the December 1 delivery, CS is supported for Cartesian 3D only. It must not be inferred solely from multichannel data, apparent undersampling, or missing CS configuration. Cartesian 2D CS may be considered as a future extension without a current implementation commitment. |
 | K-space input role and preparation status | Explicit configuration, with file checks | The supplied pair is the prepared reconstruction input. The workflow may check its structure but cannot infer its preparation history from dimensions alone. |
 | Transform axes, normalization, centering, and reconstruction operation | Explicit configuration or reviewed case convention | These derive from the manual `fft` operations for the reviewed 2D and 3D cases, or from the reviewed `pics` operation for CS. The effective choices must be recorded. |
 | Sampling representation and provenance | Explicit configuration, then checked | The current terminal interface selects either a supplied mask or an explicit BART `pattern` estimate from the exact input k-space. The estimated nonzero support is checked like a supplied mask; missing samples must be exact zeros, and an acquired position zero across all channels can appear omitted. Invalid supplied masks fail without fallback. |
-| Known acquisition acceleration factor | Explicit acquisition information when available | Ricardo may provide a linear factor and the axes to which it applies. It describes reported acquisition sampling, does not identify acquired positions, and must remain distinct from effective acceleration calculated from a pattern. |
+| Known acquisition acceleration factor | External acquisition information when available | Record the reported factor and applicable axes outside the reconstruction configuration. The current interface has no field for this metadata. It does not identify acquired positions or replace a sampling mask. |
 | Effective acceleration from a sampling pattern | Derived value when a valid pattern is available | It is calculated from the reviewed sampling representation and its stated domain. It must not be substituted for a reported acquisition factor or treated as the same quantity. |
 | Sensitivity origin and representation | Explicit configuration, then checked | The user may provide existing maps or request `ecalib`. Calibration requires suitable data and reviewed parameters. Channel count and the number of ESPIRiT map sets are distinct facts. |
-| Reconstruction settings such as CS selection, regularization, iterations, step, wavelet, scaling, and mask use | Explicit configuration or documented default | A readable CS selection may translate internally to relevant BART settings. Defaults, if later accepted, must be documented, modifiable, and recorded; no new numerical values are selected here. |
-| Output location and run identity | Explicit configuration or reviewed run convention | The destination must be separate from source inputs and distinguish one execution from another. The concrete naming and configuration mechanism remain open. |
-| Omitted parameter values | Potential documented defaults, pending review | A default may be appropriate only where its meaning and intended use are documented. The value must be recorded as a default in the effective configuration. No new default is selected here. |
+| Reconstruction settings such as CS selection, regularization, iterations, step, wavelet, scaling, and mask use | Explicit configuration or documented profile | CS settings come from the selected `manual-cartesian-3d-cs` profile and explicit overrides, or from all required explicit values when no profile is selected. Effective values are recorded; parameters are not optimized automatically. |
+| Output location and run identity | Explicit configuration | `--output-directory` identifies a new run directory. Existing destinations are rejected, and records and generated outputs are associated with that directory. |
+| Omitted parameter values | Implemented defaults or selected profile values | The operator guide documents the current defaults and profile. Requested configuration and resolved settings are recorded separately; incomplete CS settings without a profile are rejected. |
 | Reference image/volume | Evaluation input, not an automatic reconstruction input | It preserves the known synthetic case and is paired with the reconstruction for the documented visual and quantitative comparisons. Those comparisons do not additionally require a fully sampled k-space pair. |
 | Fully sampled k-space | Reconstruction input for fully sampled Cartesian 2D and Cartesian 3D; preparation input for the CS example | It is the prepared reconstruction input for the fully sampled cases. In the CS example, `kspace_full` belongs to synthetic preparation and mask-application checking; it is not required for reconstruction from `kspace_undersampled` or for reference-image/volume comparisons. |
 | Calibration data and parameters | Explicit configuration, then checked | Data suitable for `ecalib` and reviewed calibration parameters must be identified before estimation. Their availability is not established by channel count alone. |
-| ESPIRiT map-set selection | Explicit configuration, then checked | The run must distinguish acquired channels from the number of map sets and record which generated or supplied sets were used. |
+| ESPIRiT map-set selection | Configuration and compatibility check | The implementation accepts exactly one map set, with a separate coil-channel dimension. Requests for multiple sets and incompatible supplied maps are rejected. |
 
 Values such as 64 × 64, 64 × 64 × 64, one channel, the reviewed Fourier
 bitmasks, the Poisson settings, the CS mask, and the reviewed `pics` settings
@@ -286,10 +291,10 @@ defaults or interpreted as optimal settings.
 
 ## 7. Reconstruction invocation and output handling
 
-The future workflow should perform a non-interactive sequence with all required
+The workflow performs a non-interactive sequence with all required
 configuration available before reconstruction begins:
 
-1. Resolve the declared dimensionality, trajectory, CS selection, prepared
+1. Resolve the declared dimensionality, CS selection, prepared
    inputs, sampling-information provenance, sensitivity source, explicit
    settings, and output destination.
 2. Inspect and validate inputs before invoking BART, including sampling and
@@ -308,7 +313,7 @@ configuration available before reconstruction begins:
    result, and post-reconstruction check separately.
 
 The output check establishes structural/readability conditions for the supported
-fixture; it does not establish agreement with a reference, convergence, or
+route; it does not establish agreement with a reference, convergence, or
 quality acceptance. A later reference comparison is a separate operation.
 
 An exit code must describe the operation that produced it. A reconstruction
@@ -342,11 +347,11 @@ Each run needs enough recorded information to associate the output with:
   Matplotlib version when it is imported for that requested operation;
 - failures, corrections, unresolved conditions, and limitations.
 
-This information must remain reviewable without overwriting source inputs or
-confusing a later comparison with the reconstruction itself. The concrete
-manifest, record-file names, and configuration format are implementation
-decisions for later review; this proposal specifies the information, not its
-storage schema.
+The implementation writes requested configuration and stage records to
+`stage-records.json`, with effective settings in the relevant stages and
+separate operation logs. Acquisition metadata and later evaluation records
+remain external to the reconstruction configuration. The operator guide lists
+the output files; these records must stay associated with their run.
 
 ## 9. Optional figures and evaluation boundaries
 
@@ -362,10 +367,10 @@ that it is a comparison presentation. Neither type of figure is a human
 inspection record by itself. Figure generation is not visual acceptance and does
 not establish reconstruction quality.
 
-Sensitivity-map visualization is a separate optional operation. It reads
-preserved supplied or generated maps and must not repeat calibration or
-reconstruction. It must save non-interactive output and must not introduce
-windows into ARC batch jobs.
+The implemented `--save-figures` option writes reconstruction figures only.
+Sensitivity-map figures were a separate design consideration and are not
+implemented. The local interactive slice viewer is also separate from the
+non-interactive reconstruction invocation.
 
 The workflow must keep these activities separate:
 
@@ -385,7 +390,7 @@ The following approved behavior describes explicit detection and preservation.
 It does not add automatic retries, fallback parameter changes, complex recovery,
 or silent cleanup.
 
-| Detected condition | Proposed behavior | Information recorded | State of existing files and results |
+| Detected condition | Approved behavior | Information recorded | State of existing files and results |
 |---|---|---|---|
 | Required input files are absent, unreadable, malformed, or contain invalid values | Report the affected input and stop before using it | Input identity, expected role, read or validation detail, and stage | Preserve all existing source inputs; do not create a reconstruction result from the invalid input |
 | Configuration is missing, contradictory, or incompatible with the declared dimensionality, trajectory, sampling information, or sensitivity route | Report the conflicting configuration and stop before reconstruction | Configuration categories, supplied values, selected case, and compatibility finding | Preserve source inputs and prior results; do not silently change parameters or select another route |
@@ -393,9 +398,9 @@ or silent cleanup.
 | BART is unavailable or cannot be invoked | Report the executable identity or availability failure before reconstruction | Configured executable path, requested operation, environment information, and diagnostic detail | Preserve inputs; do not create a success-shaped reconstruction result |
 | The required BART version query returns non-zero or `bart-version.log` cannot be saved | Preserve the actual query result, report the log failure separately when applicable, and stop before dependent processing | Runtime-environment stage, configured executable, command, response when available, query exit code, requested log path, and log-write result | Preserve the run directory and any produced records; do not claim an unsaved log |
 | A BART command fails during sampling-pattern estimation, calibration, or reconstruction | Record the failed operation and its diagnostics, then leave the existing run evidence available for review | Stage, invocation, actual operational result, diagnostics, effective settings, and affected output role | Preserve source inputs and any already produced results; do not reuse a prior output merely because it exists |
-| A post-operation sampling-mask, sensitivity-map, or reconstruction check fails | Record the failed check separately from the operation that produced the files | File identity, check performed, observed result, original operation result, and stage | Preserve produced files and prior evidence for review; do not relabel the operation as successful |
+| A post-operation sampling-mask, sensitivity-map, or reconstruction check fails | Record the failed check separately from the operation that produced the files | File identity, check performed, observed result, original operation result, and stage | Preserve produced files and the original operation result; do not report the failed check or overall workflow as successful |
 | An output directory or expected output already exists | Report the collision and require an explicitly reviewed destination decision | Existing path, requested output role, selected case, and run identity | Do not overwrite or silently reuse the existing output |
-| Optional reconstruction-figure or sensitivity-map-figure generation fails | Record the figure failure separately; do not treat it as a reconstruction failure solely because the optional operation failed | Figure request, source result identity, display settings, diagnostics, and figure-stage result | Preserve reconstruction, maps, and their records; retain the reconstruction result independently of the optional figure |
+| Optional reconstruction-figure generation fails | Record the figure failure separately; do not treat it as a reconstruction failure solely because the optional operation failed | Figure request, source result identity, display settings, diagnostics, and figure-stage result | Preserve reconstruction, maps, and their records; retain the reconstruction result independently of the optional figure |
 
 These behaviors preserve inputs and existing results, avoid silent parameter
 changes, and prevent reuse based only on output existence. The reconstruction
@@ -411,8 +416,7 @@ are not claims of scientific validation.
 
 ## 11. Consolidated Task 7.3 decisions and remaining review
 
-The following behavior decisions are accepted for the proposal after Ricardo's
-review:
+The following behavior decisions were accepted in Ricardo's Task 7.3 review:
 
 - one readable, non-interactive entry usable locally and from ARC;
 - prepared k-space in a BART-compatible format;
@@ -435,7 +439,7 @@ does not commit to generalized ARC deployment or batch support. The PRD's
 2026-11-26 approved delivery scope includes one owner-reported ARC Slurm run for
 one volume. Its script configuration and the limits of the available evidence
 are recorded in the
-[environment validation results](environment-validation-results.md); this
+[environment validation results](../results/environment-validation/environment-validation-results.md); this
 single report does not verify general ARC compatibility.
 
 Ricardo has reported a local synthetic Cartesian 3D multichannel CS execution
@@ -461,8 +465,9 @@ results are case-specific; they do not establish general compatibility, ARC
 execution, convergence, or scientific quality acceptance, and the comparisons
 are not automated comparisons to a synthetic reference.
 
-The `bart-pattern` route has thus been exercised in one reported case, but
-general correctness of the sampling-estimation method remains unestablished.
+The initial Task 7.8 `bart-pattern` evidence above concerns one synthetic
+case; it is not an inventory of later executions. General correctness of the
+sampling-estimation method remains unestablished.
 Preservation, selection, and recording of multiple ESPIRiT map sets remain a
 separate unsupported capability. Cartesian 2D CS is outside the December 1
 delivery scope and may be considered as a future extension without an
@@ -470,10 +475,9 @@ implementation commitment; its earlier bounded checks are not delivery
 blockers. Coil compression is not a universal requirement. The single entry
 is not an additional manual procedure required by FR-22.
 
-The initial implementation selects and documents concrete checks and settings
-for its supported scope. PRD questions about expanding compatibility beyond
-that boundary, admitting additional sampling-estimation methods, and future
-configuration or evidence formats remain open.
+The implementation defines concrete checks and settings for its supported
+scope. Broader compatibility and additional sampling-estimation methods would
+require separate implementation and verification.
 
 ## 12. Automated reference evaluation: method and reported results
 
@@ -561,8 +565,9 @@ Ricardo under Task 8.2. The approval covers the matched inputs, effective
 settings, output pairs, and reuse of the historical evidence; it does not
 change the approvals of the numerical method recorded in Section 14. Reuse
 the preserved preparations and route results rather than requesting new
-reconstructions. Paths in the following records are relative to
-`/Users/ricardoaguilar/bart-learning/bart-workflow-reconstructions/`.
+reconstructions. In the table, `generation-*` input paths are relative to
+`$HOME/bart-learning/bart-workflow-preparations/`; manual and automated output
+paths are relative to `$HOME/bart-learning/bart-workflow-reconstructions/`.
 
 | Case | Shared prepared inputs and interpretation | Effective reconstruction operation/settings | Manual output | Automated output |
 |---|---|---|---|---|
@@ -696,5 +701,5 @@ The three `cmp` results were reported before formalization and approval of the
 Block 8 method; they are explicitly reused as historical evidence, not
 represented as post-approval executions. No manual–automated L2 error,
 tolerance, or scientific pass/fail criterion is recorded. This route
-comparison remains separate from reference evaluation and from future
-operator-intervention measurement.
+comparison remains separate from reference evaluation and from the later
+[operator-intervention measurements](../results/operator-intervention/operator-intervention-results.md).

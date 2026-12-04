@@ -1,0 +1,5 @@
+case,compared_files,reported_cmp_exit_code,complex_relative_l2_to_reference,scope,source
+Cartesian 2D,reconstruction.cfl,0,1.442448308e-07,Original preserved manual and automated runs; separate reference evaluation,docs/python-automation-behavior.md sections 12 and 14
+Cartesian 3D,reconstruction.cfl,0,1.729089800e-07,Original preserved manual and automated runs; separate reference evaluation,docs/python-automation-behavior.md sections 12 and 14
+Original 3D CS,reconstruction.cfl,0,2.473308708e-01,Original single-channel preserved runs; separate reference evaluation,docs/python-automation-behavior.md sections 12 and 14
+Extended ecalib verification,sensitivities.cfl; eigenvalues.cfl; reconstruction.cfl,0,,Earlier one-set multichannel verification; no compatible scalar reference established,docs/python-automation-behavior.md section 11; tasks/tasks-bart-reconstruction-workflow.md Task 7.8

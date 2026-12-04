@@ -1,0 +1,42 @@
+{
+  "repository": "https://github.com/rictr161/ensf620-bart-workflow",
+  "commit": "7b8e8d632cfe458ac9bd9b8790a59474fed82a55",
+  "files": [
+    {
+      "path": "docs/operator-intervention-results.xlsx",
+      "sha256": "6cbb20a0e1d277ef2ecdc71f1f6aeec255650b584ea73ef20e6b486cead2c229"
+    },
+    {
+      "path": "docs/operator-intervention-results.md",
+      "sha256": "21521a159ee3ade9dff9547bc430f0b77e5226c85976fc6e181438df2ae84f3b"
+    },
+    {
+      "path": "docs/operator-intervention-protocol.md",
+      "sha256": "900700af34c8ae4dab41be2fee02c5902ef50de76579e84c57d5ca1fc51561a9"
+    },
+    {
+      "path": "docs/operator-intervention-checklist.md",
+      "sha256": "d066a136a7665f09dcd0adaf31981aced23dd977e49e2fd004a9cee922bd81e6"
+    },
+    {
+      "path": "docs/python-automation-behavior.md",
+      "sha256": "0115a501a7ff39c64f8bb0cc72f7fcf0a8521ef591fec645d545f0d5a349d403"
+    },
+    {
+      "path": "docs/tutorials/automated-cartesian-workflow.md",
+      "sha256": "52ddca7aa42dbcead5dc8e07130ec374f69ecd0bd55b3043d374efc6c82a22fd"
+    },
+    {
+      "path": "docs/environment-validation-results.md",
+      "sha256": "fa67299465cf56a8f5190eaa96b06b86c36c285d38880b74b12629d3a365969f"
+    },
+    {
+      "path": "tasks/tasks-bart-reconstruction-workflow.md",
+      "sha256": "f9e6eb843f8f43bb5a0a57595ed688db996d874bad134001159f830f9f93705b"
+    },
+    {
+      "path": "src/bart_workflow.py",
+      "sha256": "6d3c224fd983a31fa99c188fa336fbd920be0850a3041891711d79b133b4030b"
+    }
+  ]
+}

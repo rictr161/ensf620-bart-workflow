@@ -43,3 +43,5 @@ id_ed25519*
 *.tar
 *.tar.gz
 *.tgz
+
+/.venv-report/

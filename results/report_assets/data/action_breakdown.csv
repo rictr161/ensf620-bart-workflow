@@ -1,0 +1,7 @@
+action,manual_each_original_case,manual_extended_case,automated_each_case,notes
+Pre-run review,1,1,1,Prescribed human review
+Separate directory creation,1,1,0,Created within automated invocation
+Pipeline submissions,1,3,1,Manual BART invocations; automated whole-workflow invocation
+Independent check submissions,1,3,0,Checks run internally in automation
+Intermediate human reviews,0,2,0,Pattern review and calibration review in extended manual route
+Final review,1,1,1,Prescribed human review of results and records

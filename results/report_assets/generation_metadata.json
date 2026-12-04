@@ -1,0 +1,55 @@
+{
+  "source_repository_commit": "7b8e8d632cfe458ac9bd9b8790a59474fed82a55",
+  "python_version": "3.12.14",
+  "matplotlib_version": "3.10.8",
+  "font_selected": "Times New Roman",
+  "interpretation": "Regeneration of figures/tables from recorded summaries; no new experiment",
+  "counts": [
+    {
+      "case": "Cartesian 2D",
+      "manual_actions": 5,
+      "automated_actions": 3,
+      "difference_actions": 2,
+      "reduction_percent": 40.0,
+      "measurement_pairs": 1,
+      "source": "docs/operator-intervention-results.xlsx Results A7:E7 and Actions"
+    },
+    {
+      "case": "Cartesian 3D",
+      "manual_actions": 5,
+      "automated_actions": 3,
+      "difference_actions": 2,
+      "reduction_percent": 40.0,
+      "measurement_pairs": 1,
+      "source": "docs/operator-intervention-results.xlsx Results A8:E8 and Actions"
+    },
+    {
+      "case": "Original 3D CS",
+      "manual_actions": 5,
+      "automated_actions": 3,
+      "difference_actions": 2,
+      "reduction_percent": 40.0,
+      "measurement_pairs": 1,
+      "source": "docs/operator-intervention-results.xlsx Results A9:E9 and Actions"
+    },
+    {
+      "case": "Extended 3D CS",
+      "manual_actions": 11,
+      "automated_actions": 3,
+      "difference_actions": 8,
+      "reduction_percent": 72.72727272727273,
+      "measurement_pairs": 1,
+      "source": "docs/operator-intervention-results.xlsx Results A10:E10 and Actions"
+    },
+    {
+      "case": "All four pairs",
+      "manual_actions": 26,
+      "automated_actions": 12,
+      "difference_actions": 14,
+      "reduction_percent": 53.84615384615385,
+      "measurement_pairs": 4,
+      "source": "Sum of four case rows; percentage from totals"
+    }
+  ],
+  "repeated_trial_uncertainty": "Not estimated; one pair per case; no error bars"
+}

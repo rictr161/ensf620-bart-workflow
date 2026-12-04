@@ -1,16 +1,23 @@
 # Product Requirements Document: BART Reconstruction Workflow
 
-**Status:** Reviewed draft for task planning  
-**Project:** ENSF 620 BART Workflow  
-**Reference checkpoint:** `ad532fc`, the latest publication checkpoint supplied for this requirements process  
-**Working branch:** `planning/ai-dev-tasks`, as reported by Ricardo  
-**Primary audience:** Developers and reviewers who need to understand what will be built, why it is needed, and how it will be evaluated
+**Status:** Requirements record for the completed delivery under the revised scope.
+
+**Project:** ENSF 620 BART Workflow.
+
+**Planning provenance:** `ad532fc` on `planning/ai-dev-tasks` was the checkpoint supplied for the original requirements process. It is a historical checkpoint, not the current repository revision.
+
+**Primary audience:** Developers and reviewers who need to understand the requirements, their implementation, and the recorded evaluation.
+
+The [task record](tasks-bart-reconstruction-workflow.md) documents completion of
+Blocks 1–10 under the revised delivery scope. Completion does not imply general
+scientific validation, exhaustive test coverage, or implementation of excluded
+capabilities. The evidence and its limits remain linked separately below.
 
 ## 1. Introduction and Overview
 
-This project will make BART-based image reconstruction easier to understand, reproduce, execute, and compare.
+This project aims to make BART-based image reconstruction easier to understand, reproduce, execute, and compare.
 
-The initial development will organize existing BART procedures for:
+Development organized existing BART procedures for:
 
 1. Cartesian 2D reconstruction.
 2. Cartesian 3D reconstruction.
@@ -23,11 +30,11 @@ The development sequence is intentional:
 3. Develop Python automation that performs the same reviewed procedures.
 4. Compare the manual and automated routes using the same prepared synthetic inputs, equivalent effective configurations, and equivalent requested outputs.
 
-The first practical deliverable will be a manual tutorial for Cartesian 2D reconstruction. It will cover the complete synthetic workflow, from creation of a known phantom through k-space generation, BART reconstruction, visual comparison, and preliminary quantitative comparison against the original reference.
+The first practical deliverable was a manual tutorial for Cartesian 2D reconstruction. It documents the complete synthetic workflow, from creation of a known phantom through k-space generation, BART reconstruction, visual comparison, and preliminary quantitative comparison against the original reference.
 
-The future Python workflow will receive compatible BART `.cfl/.hdr` inputs. Phantom generation belongs to preparation of development and evaluation examples; it is not part of the reconstruction function's required input workflow.
+The Python workflow receives compatible BART `.cfl/.hdr` inputs. Phantom generation belongs to preparation of development and evaluation examples; it is not part of the reconstruction function's required input workflow.
 
-The software will be usable from a terminal through a command-line entry point backed by reusable Python functions. It will not provide a graphical user interface. A complete run must be executable without windows, dialogs, or interactive questions. All required configuration must be supplied before execution begins.
+The reconstruction workflow uses a terminal entry point backed by reusable Python functions. A complete reconstruction runs without windows, dialogs, or interactive questions, with required configuration supplied before execution. The separate local slice viewer inspects existing outputs; it is not part of the non-interactive reconstruction entry.
 
 Access and authority for AI-assisted operations are governed by the accepted [Data Contract v0.3.0](../docs/DATA_CONTRACT.md). This PRD references that contract as an authority boundary and does not redefine or extend it.
 
@@ -61,7 +68,6 @@ Access and authority for AI-assisted operations are governed by the accepted [Da
 - Establish evidence that allows later review of what was executed and under which settings.
 - Organize the implementation within the repository's general areas:
   - `src/` for Python source code.
-  - `configs/` for configuration-related material.
   - `tests/` for tests.
   - `scripts/` for supporting scripts.
   - `environment/` for environment and dependency documentation.
@@ -149,7 +155,7 @@ Access and authority for AI-assisted operations are governed by the accepted [Da
 
 **FR-24.** The automation must provide configurable reconstruction settings without assuming that optimal settings can be inferred automatically.
 
-The future Python workflow must expose sampling and reconstruction settings through
+The Python workflow must expose sampling and reconstruction settings through
 clearly named parameters. Users must be able to provide explicit values, with
 documented defaults available for omitted parameters where appropriate. Each
 default must explain its meaning and intended use. The values selected for the
@@ -187,7 +193,11 @@ outside the current scope.
 
 **FR-39.** The automation must execute without windows, dialogs, or interactive questions. All required configuration must be available before execution begins.
 
-**FR-40.** The terminal-facing interface must communicate through command-line arguments, configuration options, produced results, and error reporting. The concrete function names, argument names, and configuration format remain open.
+**FR-40.** The terminal-facing interface must communicate through command-line arguments, configuration options, produced results, and error reporting.
+
+The implemented CLI, public function, and configuration fields are documented in
+the [automated workflow guide](../docs/tutorials/automated-cartesian-workflow.md)
+and [source overview](../src/README.md).
 
 ### 4.4 Manual and automated comparison
 
@@ -228,7 +238,7 @@ For the December 1, 2026 delivery, the software scope includes:
 
 Cartesian 2D CS is not required for this delivery and may be considered only
 as a future extension. This does not imply support for multiple ESPIRiT map
-sets; that is an independent unresolved capability. Radial reconstruction
+sets; that is an independent unsupported capability. Radial reconstruction
 remains out of scope.
 
 The initial software scope does not include:
@@ -243,7 +253,8 @@ The initial software scope does not include:
   delivery scope.
 - General HPC deployment or support beyond the one documented ARC Slurm run.
 - A complete implementation architecture before the reviewed manual procedures are established.
-- A graphical user interface.
+- A graphical interface for reconstruction. The separate local slice viewer
+  operates on existing outputs and does not initiate reconstruction.
 
 ### Owner-approved delivery evidence scope (2026-11-26)
 
@@ -258,7 +269,7 @@ Processing all laboratory data, batch execution, multiple ESPIRiT map sets,
 Cartesian 2D CS, and non-Cartesian trajectories remain outside this delivery.
 General ARC deployment and reuse remain future directions whose scope,
 interface, and implementation are not committed by this PRD. The
-[environment validation results](../docs/environment-validation-results.md)
+[environment validation results](../results/environment-validation/environment-validation-results.md)
 distinguish the shared script configuration from owner-reported execution and
 review, and record the missing execution logs and measurements. The absence of
 a fully sampled reference for the undersampled acquisition does not block these
@@ -283,7 +294,7 @@ The following limits apply to evaluation conclusions:
 
 ## 6. Design Considerations
 
-The following behaviors are requirements of the planned workflow. The mechanisms for implementing them remain open:
+The following behaviors remain requirements of the reconstruction workflow:
 
 - Source inputs must be preserved.
 - Outputs must be organized in separate run directories.
@@ -293,25 +304,24 @@ The following behaviors are requirements of the planned workflow. The mechanisms
 - The workflow must run without windows, dialogs, or interactive questions.
 - All required configuration must be supplied before execution begins.
 - The terminal-facing interface must expose arguments, configuration options, results, and error communication.
-- The implementation should align with the repository's general organization in `src/`, `configs/`, `tests/`, `scripts/`, and `environment/`.
+- The implementation should align with the repository's general organization in `src/`, `tests/`, `scripts/`, and `environment/`.
 
-The following implementation details are intentionally not decided:
+The implementation choices left open during task planning are now defined in
+[`src/bart_workflow.py`](../src/bart_workflow.py): `ReconstructionConfig`,
+`run_reconstruction`, the terminal argument parser, and per-run
+`stage-records.json` with separate operation logs. The
+[operator guide](../docs/tutorials/automated-cartesian-workflow.md) documents
+the accepted arguments, defaults and profile, output-directory rule, error
+reporting, and optional saved figures. This does not introduce a separate
+configuration-file input format.
 
-- Internal Python module and function organization.
-- Concrete function names.
-- Concrete command-line argument names.
-- Configuration file format and schema.
-- Run-directory naming convention.
-- Exact mechanism for storing effective settings with outputs.
-- Exact error-reporting format.
-- Exact mechanism for generating and saving figures.
-- Whether the terminal entry point will be implemented as a script, Python module invocation, or another command-line arrangement.
-
-The manual tutorial should serve as the behavioral reference for the first automation implementation. The interface should remain simple for the initial workflow while leaving room for later reuse of internal functions.
+The reviewed manual procedures remain the behavioral reference. The
+[behavior record](../docs/python-automation-behavior.md) distinguishes approved
+decisions, implemented functionality, and reported verification.
 
 ## 7. Technical Considerations and Constraints
 
-- BART is the reconstruction tool whose reviewed procedures will be organized.
+- BART is the reconstruction tool whose reviewed procedures are organized.
 - The reconstruction workflow must work with compatible BART `.cfl/.hdr` inputs.
 - Synthetic phantom generation is part of preparing reproducible examples, not a substitute for validating arbitrary input semantics.
 - Input dimensions and file availability must not be overinterpreted as evidence of acquisition meaning or sampling history.
@@ -321,17 +331,18 @@ The manual tutorial should serve as the behavioral reference for the first autom
 - Figure generation must be possible in a non-interactive mode.
 - The repository is generally organized around:
   - `src/`
-  - `configs/`
   - `tests/`
   - `scripts/`
   - `environment/`
-- The internal organization of those areas remains open.
+- Current modules and interfaces are documented in the [source overview](../src/README.md).
 - Documentation, source comments, and commit messages must be written in English.
 - Access and authority boundaries are defined by the accepted [Data Contract v0.3.0](../docs/DATA_CONTRACT.md).
 
 ## 8. Success Metrics and Evaluation
 
-Success will be evaluated using evidence from the reviewed synthetic workflows, not by assuming a result in advance.
+The following evaluation requirements guided the reviewed synthetic workflows.
+Their reported outcomes are recorded in the task list and linked evidence;
+completion does not imply a scientific quality threshold or general validation.
 
 ### 8.1 First tutorial completion
 
@@ -353,7 +364,10 @@ These criteria do not establish numerical acceptance thresholds for the reconstr
 
 ### 8.2 Reconstruction-to-reference comparison
 
-The project will measure the observed difference between the reconstruction and the known synthetic reference.
+The project measured observed differences between the agreed synthetic
+reconstructions and their known references. The
+[reference-evaluation record](../docs/python-automation-behavior.md#12-automated-reference-evaluation-method-and-reported-results)
+identifies the reviewed method and reported results for the automated outputs.
 
 The metric and its calculation procedure must be selected and reviewed before this comparison is carried out. The preliminary comparison may document an observed difference without applying a tolerance or pass/fail classification.
 
@@ -363,7 +377,7 @@ The result must be reported as observed evidence for the agreed case and configu
 
 ### 8.3 Manual-to-automated comparison
 
-The project will compare the manual and automated results using:
+The reviewed manual–automated comparison uses:
 
 - The same prepared synthetic inputs.
 - Equivalent effective reconstruction configurations.
@@ -373,11 +387,16 @@ This comparison is separate from checking whether the synthetic preparation proc
 
 The comparison must document the observed difference and the conditions under which it was obtained. It must not be conflated with similarity to the synthetic reference.
 
-No tolerance or pass/fail classification is established by this draft.
+The [approved binary comparison method and results](../docs/python-automation-behavior.md#14-approved-manualautomated-comparison-method-and-reviewed-results)
+record reuse of the historical `cmp` comparisons under the reviewed conditions.
+No numerical tolerance or scientific pass/fail classification was established.
 
 ### 8.4 Operator intervention
 
-The project will document the intervention required by each route, such as:
+Operator intervention was evaluated under the approved
+[protocol](../docs/operator-intervention-protocol.md), using the
+[recording checklist](../docs/operator-intervention-checklist.md).
+Recorded operational details include:
 
 - Commands entered.
 - Parameters supplied.
@@ -385,11 +404,16 @@ The project will document the intervention required by each route, such as:
 - Checks performed.
 - Manual decisions or corrections required.
 
-Operational measurement rules remain to be defined. This draft does not assume that one route will require less intervention.
+The protocol defines which observable human actions count; individual parameter
+values and software-only operations are not additional interventions. The
+[results report](../results/operator-intervention/operator-intervention-results.md)
+records the four matched synthetic pairs and descriptive outcomes. The rules
+did not assume that one route would require less intervention; these counts
+do not establish time savings or a general causal effect.
 
 ### 8.5 Scope and reproducibility evidence
 
-The project will retain enough information to determine:
+The evidence records must retain enough information to determine:
 
 - Which synthetic case was used.
 - How the case was generated.
@@ -408,7 +432,12 @@ The project will retain enough information to determine:
 
 ## 9. Open Questions
 
-The questions are grouped by the point in the development sequence when they must be resolved. Decisions concerning later 3D, compressed-sensing, or future ARC use must not block work on the first 2D case unless they directly affect that case.
+This section retains the original planning questions and their numbering.
+They are grouped by the stage at which decisions were needed, not presented
+as a list of current unresolved delivery tasks. The notes below link to the
+recorded decisions and evidence. Excluded capabilities and dataset-specific
+permissions are not resolved by completion of the task list; the accepted
+contract and its decision register continue to govern access and authority.
 
 ### 9.1 Questions required for the first tutorial 2D
 
@@ -423,6 +452,10 @@ The questions are grouped by the point in the development sequence when they mus
 9. Which checks are mandatory for the first tutorial beyond file existence and visual inspection?
 10. What format should record commands, parameters, checks, outputs, figures, and observed results?
 
+First-case decisions and evidence are documented in the
+[manual Cartesian 2D tutorial](../docs/tutorials/manual-cartesian-2d.md) and
+[task record](tasks-bart-reconstruction-workflow.md).
+
 ### 9.2 Questions required for the quantitative comparison
 
 11. Which metric or set of metrics will be selected for the preliminary reconstruction-to-reference comparison?
@@ -432,7 +465,12 @@ The questions are grouped by the point in the development sequence when they mus
 15. Will formal tolerances or pass/fail criteria be defined later? If so, for which comparison questions and under what review process?
 16. What operational rules will be used to record operator intervention?
 
-Questions 11–13 must be resolved before performing the first preliminary comparison against the reference. Question 14 concerns the later manual–automated comparison, question 15 concerns a possible formal acceptance test, and question 16 concerns measurement of operator intervention. These questions must be resolved before carrying out their respective evaluations, but they must not automatically become prerequisites for the first preliminary comparison against the reference.
+The reviewed [reference method and results](../docs/python-automation-behavior.md#12-automated-reference-evaluation-method-and-reported-results)
+and [binary route-comparison method](../docs/python-automation-behavior.md#14-approved-manualautomated-comparison-method-and-reviewed-results)
+are recorded separately; no formal scientific acceptance threshold was introduced.
+Intervention rules and outcomes are linked in Section 8.4. Route-comparison
+and intervention decisions did not become prerequisites for the first
+reference comparison.
 
 ### 9.3 Questions required for automation
 
@@ -440,13 +478,17 @@ Questions 11–13 must be resolved before performing the first preliminary compa
 18. Which input information should the automation read or check, and which reconstruction decisions must remain explicit configuration?
 19. How should repeated runs with different settings be named and associated with their effective configurations?
 20. What information must be stored in each run directory?
-21. What error conditions and reporting behavior should be specified for invalid inputs, unsupported conditions, and failed BART commands? FR-32 was approved in Task 7.5; implementation details remain open.
+21. What error conditions and reporting behavior should be specified for invalid inputs, unsupported conditions, and failed BART commands? FR-32 was approved in Task 7.5; its implementation and verification are recorded in Block 7.
 22. What file formats and command-line conventions should be used for non-interactive figure generation?
 23. Which Python functions should be reusable independently of the terminal entry point?
 24. Which automated comparison outputs should be generated or recorded?
 25. What must count as equivalent effective configuration and equivalent requested output when comparing manual and automated routes?
 
-These questions may be resolved incrementally after the manual 2D procedure has been reviewed. They must not be answered by prematurely fixing a complete architecture.
+Reviewed decisions are recorded in Blocks 7–8 and the
+[behavior record](../docs/python-automation-behavior.md). The
+[operator guide](../docs/tutorials/automated-cartesian-workflow.md) documents
+the current CLI and outputs. Reference evaluations use separate tutorial
+blocks; no general comparison CLI was added.
 
 ### 9.4 Questions for later cases and future directions
 
@@ -457,20 +499,31 @@ These questions may be resolved incrementally after the manual 2D procedure has 
 30. What future requirements, if any, would be needed before implementing batch reconstruction?
 31. How should future parameter-exploration workflows reuse the reviewed reconstruction functions without becoming part of the current implementation?
 
-These later questions must not block the first 2D tutorial unless a direct dependency is identified and reviewed.
+The [manual 3D](../docs/tutorials/manual-cartesian-3d.md) and
+[manual 3D CS](../docs/tutorials/manual-cartesian-3d-cs.md) procedures cover the
+delivered cases. The [environment validation results](../results/environment-validation/environment-validation-results.md)
+record one owner-reported ARC pilot. General ARC reuse, batch reconstruction,
+and parameter exploration remain outside this delivery.
 
 ## 10. Review Boundary
 
-This document is a reviewed draft for task planning. It describes the agreed intent and separates requirements, proposed behavior, and unresolved decisions.
+This document preserves the reviewed requirements and scope decisions for the
+completed delivery. Implementation and evidence status are recorded in the
+linked source, tutorials, task list, and results; updating this record does not
+constitute a new approval or expand the agreed scope.
 
 It does not:
 
 - Authorize implementation before review.
 - Define a complete Python architecture.
-- Select the first phantom, sampling scheme, channel count, BART parameters, metric, tolerance, or acceptance criteria.
+- Replace the case-specific phantom, sampling, channel, parameter, or evaluation decisions recorded in the reviewed procedures and protocols.
 - Establish numerical acceptance thresholds.
-- Commit batch reconstruction or ARC implementation.
+- Commit batch reconstruction or generalized ARC deployment beyond the owner-reported pilot.
 - Redefine the accepted Data Contract v0.3.0.
 - Treat future capabilities as already implemented.
 
-The next step is task planning based on this draft, subject to resolution of the questions required for the first 2D tutorial and its quantitative comparison.
+Use the [task record](tasks-bart-reconstruction-workflow.md) for completion and
+evidence status, and the
+[operator guide](../docs/tutorials/automated-cartesian-workflow.md) for the
+implemented interface. Remaining limitations must not be presented as delivered
+capabilities or as completed verification.

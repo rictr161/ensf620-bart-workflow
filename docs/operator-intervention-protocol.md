@@ -1,28 +1,29 @@
 # Operator-Intervention Measurement Protocol
 
-**Status:** Approved by Ricardo in Task 9.2 on 2026-11-24; not yet applied to
-measurement runs.
+**Status:** Approved by Ricardo in Task 9.2 on 2026-11-24 and applied in the
+[reported measurement study](../results/operator-intervention/operator-intervention-results.md).
 
 ## 1. Purpose and scope
 
 This protocol defines a prospective method for counting observable human
 interventions in matched manual and automated synthetic reconstruction runs.
-It addresses the operator-intervention question in PRD Section 8.4 and open
-question 16. It does not measure reconstruction quality, route equivalence,
-causality, or general user effort.
+It addresses the operator-intervention question in PRD Section 8.4. It does
+not measure reconstruction quality, route equivalence, causality, or general
+user effort.
 
 The four matched pairs are based on the reviewed synthetic procedures and
 settings in the [Cartesian 2D tutorial](./tutorials/manual-cartesian-2d.md),
 [Cartesian 3D tutorial](./tutorials/manual-cartesian-3d.md),
 [Cartesian 3D CS tutorial](./tutorials/manual-cartesian-3d-cs.md), and the
 reported multichannel `ecalib` and `pattern` cases in the
-[task record](../tasks/tasks-bart-reconstruction-workflow.md). Existing
-learning, development, debugging, and historical execution records are not
+[task record](../tasks/tasks-bart-reconstruction-workflow.md). Earlier
+learning, development, debugging, and pre-protocol execution records are not
 measurements under this protocol.
 
-Ricardo approved the four pairs and counting rules in Task 9.2. Task 9.3
-prepares the recording checklist. This protocol has not yet been applied to
-measurement runs; it establishes no success threshold or result.
+The [recording checklist](./operator-intervention-checklist.md) fixes the run
+sequence and action blocks used in the study. Outcomes and evidence
+limitations are reported separately; this protocol establishes no success
+threshold.
 
 ## 2. Approved matched cases and boundaries
 
@@ -34,7 +35,7 @@ for automation, BART version, and any known competing load, interruption, or
 resource difference. Output directories may differ to keep runs separate. Do
 not claim conditions were identical when they were not.
 
-| Case | Proposed shared input and effective configuration | Route included in the count | Start and end of the measured run |
+| Case | Shared input and effective configuration | Route included in the count | Start and end of the measured run |
 |---|---|---|---|
 | Cartesian 2D | Prepared, fully sampled, single-channel 64 × 64 BART k-space. Centered, unitary inverse Fourier transform over spatial axes 0 and 1, as in the reviewed tutorial. | Manual BART inverse FFT versus one automated workflow invocation for the same reconstruction. | **Start:** first case-specific input/configuration review or run-configuration action, after tools and prepared data are ready. **End:** reconstruction output check and final review of the operation, check, effective settings, and operational record. |
 | Cartesian 3D | Prepared, fully sampled, single-channel 64 × 64 × 64 BART k-space. Centered, unitary inverse Fourier transform over spatial axes 0, 1, and 2, as in the reviewed tutorial. | Manual BART inverse FFT versus one automated workflow invocation for the same reconstruction. | **Start:** first case-specific input/configuration review or run-configuration action, after tools and prepared data are ready. **End:** reconstruction output check and final review of the operation, check, effective settings, and operational record. |
@@ -53,10 +54,9 @@ The measurement begins only after initial environment setup and synthetic
 input generation are complete. It includes the case-specific configuration,
 operations needed to obtain the requested outputs and checks, and operational
 evidence recording. It excludes figures and comparisons against a reference;
-this exclusion was approved in Task 9.2. The broader
-[project context](./project-context.md) mentions runtime and memory as planned
-secondary outcomes for a later evaluation. They are not required outcomes of
-this operator-intervention protocol and are not proposed for measurement here.
+this exclusion was approved in Task 9.2. Runtime and memory were secondary
+outcomes in the [original project plan](./project-context.md); they were not
+measured under this operator-intervention protocol.
 
 ## 3. Intervention unit and counting rules
 
@@ -262,5 +262,5 @@ Ricardo explicitly approved this protocol on 2026-11-24. The approval covers:
 - the stated exclusions and comparison formulas, without assuming a reduction
   or setting a success threshold.
 
-The protocol is approved for preparing the checklist and future measurements.
-This approval does not mean that any measurement run has been performed.
+This approval established the method before measurement. Execution evidence
+and outcomes are recorded separately in the results report linked above.

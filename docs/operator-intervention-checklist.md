@@ -1,13 +1,13 @@
 # Operator-Intervention Measurement Checklist
 
-**Status:** Task 9.3 documentation prepared under the protocol approved by
-Ricardo in Task 9.2. No measurement runs have been performed.
+**Status:** Prepared for Task 9.3 under the protocol approved in Task 9.2 and
+used for the [reported measurements](../results/operator-intervention/operator-intervention-results.md).
 
 Use this checklist with the [approved operator-intervention protocol](./operator-intervention-protocol.md).
-It records a planned sequence, not evidence that a run occurred. Do not enter
-results, exit codes, counts, or observations until the prospective run is
-performed. Historical execution records are not measurements under this
-checklist.
+The completed study's counts and evidence are in the report linked above.
+The blank templates remain available for a new study; populate them only from
+its observed actions and recorded outcomes. Executions preceding the approved
+protocol do not substitute for its measurement runs.
 
 ## 1. Required pair order
 
@@ -112,12 +112,13 @@ sensitivity checks in Sections 5–6 of the
 confirm their existing preparation records. Do not repeat synthetic
 preparation.
 
-The preparation paths were supplied for this task, but their current file
-presence and output-destination availability have not been checked here.
+These paths identify the original study layout. Before any new measurement,
+verify the inputs and choose an unused measurement root; do not reuse the
+completed run directories or overwrite their records.
 
 ## 3. Frozen effective settings
 
-These are the already-established settings for the planned pairs:
+These are the already-established settings for the approved pairs:
 
 | Case | Effective settings to confirm before each pair |
 |---|---|
@@ -128,7 +129,7 @@ These are the already-established settings for the planned pairs:
 
 ## 4. Destinations and records
 
-Proposed root:
+Original measurement root:
 
 ```text
 $HOME/bart-learning/bart-workflow-reconstructions/operator-intervention-measurements/
@@ -144,7 +145,7 @@ preparation. Keep the listed run-directory leaves new and unused:
 | Cartesian 3D CS, original | `cartesian-3d-cs-original/manual-01` | `cartesian-3d-cs-original/automated-01` |
 | Cartesian 3D CS, multichannel extended | `cartesian-3d-cs-multichannel/manual-01` | `cartesian-3d-cs-multichannel/automated-01` |
 
-The paths in the table are relative to the proposed root. The manual route
+The paths in the table are relative to the measurement root. The manual route
 creates its final destination with one separately defined `mkdir` block after
 the pre-run review; count that block as one **Execution** intervention. The
 automated route must not create its final leaf beforehand: the workflow
@@ -881,29 +882,28 @@ reduction or apply a success threshold.
 
 ## 8. Readiness and in-run check notes
 
-The input/destination readiness checks remain pending. The manual check blocks
-below are documented measured actions, not pre-run checks:
+For a new measurement, repeat the availability checks below. The manual
+checks in Section 6.4 are performed within the measured route. The completed
+study's outcomes are recorded in the results report linked above.
 
-1. **Input and destination presence:** the supplied input paths and their
-   current `.hdr`/`.cfl` pairs, the prepared case-parent directories, and the
-   absence of each new run leaf and automated sidecar log have not been checked
-   here. Confirm before starting; do not infer availability from path names.
-2. **Manual multichannel pattern check:** the complete `CSX-M-CHK1` block is
-   now documented in Section 6.4. It reads the k-space and generated mask,
-   applies the module's shape/binary/omitted-position checks, resolves the
-   frozen `ecalib` settings, and checks calibration compatibility before
-   `ecalib`. This is a planned measured action, not a result; the historical
-   `pattern` evidence in Task 7.6 does not substitute for it.
-3. **Manual multichannel sensitivity and eigenvalue check:** the complete
-   `CSX-M-CHK2` block is now documented in Section 6.4. It checks the current
-   k-space, sensitivities, and eigenvalues using the existing reader and
-   validators. It is a planned measured action, not a result, and must be
-   completed and reviewed before `pics`.
+1. **Input and destination presence:** confirm the input `.hdr`/`.cfl` pairs,
+   prepared case-parent directories, and absence of each new run leaf and
+   automated sidecar log before starting. Do not infer availability from path
+   names or reuse the completed study's destinations.
+2. **Manual multichannel pattern check:** the `CSX-M-CHK1` block in Section 6.4
+   reads the k-space and generated mask, applies the module's
+   shape/binary/omitted-position checks, resolves the frozen `ecalib` settings,
+   and checks calibration compatibility. Perform and review it before
+   `ecalib`. The earlier `pattern` evidence in Task 7.8 does not replace this
+   in-run check.
+3. **Manual multichannel sensitivity and eigenvalue check:** the
+   `CSX-M-CHK2` block in Section 6.4 checks the k-space, sensitivities, and
+   eigenvalues using the existing reader and validators. Complete and review
+   it before `pics`.
 
-The new blocks document how to perform the manual checks; they do not establish
-that any current input or destination exists, nor that any check has passed.
-The first three pairs may proceed only if their prepared inputs, existing
-preparation records, and output-check readiness are confirmed. If any required
-input or destination is unavailable, record preparation as pending and stop
-the affected route without substituting another input or treating missing
-evidence as success.
+These blocks define how to perform the manual checks; each new execution
+requires its own outcome records. The first three pairs may proceed only if
+their prepared inputs, existing preparation records, and output-check
+readiness are confirmed. If any required input or destination is unavailable,
+record preparation as pending and stop the affected route without substituting
+another input or treating missing evidence as success.

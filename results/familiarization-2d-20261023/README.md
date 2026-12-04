@@ -1,35 +1,49 @@
-# Observed Synthetic Familiarization Evidence
+# Synthetic 2D Familiarization
 
-This summary transcribes Ricardo's supplied outputs and copies his five uploaded
-PNGs. It is not an assistant-run numerical experiment. The original complex arrays,
-local scripts and complete run directory were not available in the assistant's
-workspace when this starter was prepared.
+This initial exercise used a fully sampled BART phantom and an independent
+NumPy inverse Fourier transform to check the reconstruction conventions.
 
-## Provenance
+This directory preserves Ricardo's supplied numerical records and five
+synthetic figures. The original run preceded the repository's first commit
+and is separate from the later manual–automated comparisons and
+operator-intervention measurements.
 
-Original run label: `synthetic-2d-20261021-212148`.  
-Independent-check directory: `numpy-check-20261023T043232860963Z`.  
-Reported comparison UTC: `2026-10-23T04:32:32.860963+00:00`.  
-Plot directory label: `figures-20261023T053046251432Z`.  
-Note consolidation: 2026-10-23.
+## Case and recorded results
 
-The imported `comparison.txt`, `nrmse.txt`, `started-utc.txt` and `plot-info.txt`
-now appear in this directory's staged listing. The two scripts are included in
-`scripts/`. The list establishes file presence, not independent byte equality
-against every original. Do not reconstruct or overwrite historical logs from a
-summary; preserve the original run separately.
+The input was a 64 × 64, single-channel, fully sampled synthetic image, with
+trailing singleton dimensions. Fourier transforms were centered and unitary
+over array axes 0 and 1.
 
-| Comparison | Relative L2 error | Denominator |
+BART files stored complex64 values. The NumPy calculation and comparisons
+used complex128 arrays, with Python 3.13.17 and NumPy 2.5.4.
+
+| Comparison | Complex relative L2 error | Denominator |
 | --- | ---: | --- |
-| BART vs reference | 1.442448308e-07 | Norm of reference |
-| NumPy vs reference | 9.412963986e-08 | Norm of reference |
-| BART vs NumPy | 1.029663011e-07 | Norm of NumPy reconstruction |
+| BART vs reference | 1.442448308e-07 | Reference norm |
+| NumPy vs reference | 9.412963986e-08 | Reference norm |
+| BART vs NumPy | 1.029663011e-07 | NumPy reconstruction norm |
 
-Shape (64, 64); axes (0, 1); centered/unitary. Disk: complex64; NumPy calculation
-and comparison: complex128. Python 3.13.17, NumPy 2.5.4. No numerical acceptance
-threshold was applied. These are not performance or operator-action measurements.
+These results document numerical agreement for this fixture. No acceptance
+tolerance was applied, and the smaller NumPy error does not establish a
+general ranking of reconstruction methods.
 
-## Supplied figures
+## Evidence files
+
+| File | Content |
+| --- | --- |
+| `comparison.txt` | Supplied independent Fourier-comparison output |
+| `nrmse.txt` | Supplied BART NRMSE output |
+| `reported-metrics.csv` | Transcription of the reported numerical results |
+| `plot-info.txt` | Plotting settings and dependency information |
+| `started-utc.txt` | Supplied start-time record |
+| `uploaded-figures-sha256.txt` | Hashes of the supplied PNG copies |
+
+The original complex arrays and complete local run directory are not
+included here. The figure hashes identify the supplied copies; equality
+against the original files on Ricardo's computer was not independently
+verified.
+
+## Figures
 
 | Figure | Content |
 | --- | --- |
@@ -39,18 +53,33 @@ threshold was applied. These are not performance or operator-action measurements
 | [04_numpy.png](figures/04_numpy.png) | NumPy reconstruction magnitude |
 | [05_residual.png](figures/05_residual.png) | Absolute complex difference: NumPy minus reference |
 
-Three image magnitudes share the 0–1 range. K-space and residual have separate
-scales. The residual scale uses 1e-7, so visible structure is not a large-error
-claim. Array axis 0 is displayed horizontally; no anatomical orientation is assigned.
+The reference, BART and NumPy magnitude images share the 0–1 display range.
+K-space and residual images use separate scales. The residual scale is
+approximately 1e-7; its visible structure should be interpreted using that
+scale. Array axis 0 is horizontal, without an assigned anatomical orientation.
 
-The plotting report identifies Matplotlib 3.11.2 and says it loaded existing arrays
-without reconstructing again. This does not negate the prior reconstruction.
+The plotting record reports Matplotlib 3.11.2 and visualization of existing
+arrays.
 
-`reported-metrics.csv` is a transcription, not a parsed original log.
-`uploaded-figures-sha256.txt` hashes the supplied PNG copies, not the Mac's originals,
-laboratory inputs or complex arrays. Byte equality against the Mac is unverified.
+## Reproduction resources
 
-Imports are now listed. At this pre-publication checkpoint, author review and the
-first project commit remain to be completed. Clean-checkout reproduction and formal
-evaluation criteria remain pending. Preserve historical results and record
-subsequent reruns separately.
+- [Synthetic procedure and numerical conventions](../../tests/synthetic_2d/README.md)
+- [Independent NumPy checker](../../scripts/check_fourier_numpy.py)
+- [Visualization script](../../scripts/visualize_synthetic.py)
+- [Recorded local environment](../../environment/local-macos.md)
+
+The historical execution and the proposed repository reproduction procedure
+are distinct. A clean-checkout rerun of this exact procedure is not established
+by the records in this directory.
+
+## Historical provenance
+
+- Original run label: `synthetic-2d-20261021-212148`.
+- Independent-check directory: `numpy-check-20261023T043232860963Z`.
+- Recorded comparison time: `2026-10-23T04:32:32.860963+00:00`.
+- Plot directory: `figures-20261023T053046251432Z`.
+- Documentation consolidated: `2026-10-23`.
+
+The supplied start-time record is retained in `started-utc.txt`; the run-folder
+label is not a substitute for that record. These dates describe the original
+familiarization work, not the completion date of the full project.

@@ -1,0 +1,6 @@
+case,manual_actions,automated_actions,difference_actions,reduction_percent,measurement_pairs,source
+Cartesian 2D,5,3,2,40.0,1,docs/operator-intervention-results.xlsx Results A7:E7 and Actions
+Cartesian 3D,5,3,2,40.0,1,docs/operator-intervention-results.xlsx Results A8:E8 and Actions
+Original 3D CS,5,3,2,40.0,1,docs/operator-intervention-results.xlsx Results A9:E9 and Actions
+Extended 3D CS,11,3,8,72.72727272727273,1,docs/operator-intervention-results.xlsx Results A10:E10 and Actions
+All four pairs,26,12,14,53.84615384615385,4,Sum of four case rows; percentage from totals

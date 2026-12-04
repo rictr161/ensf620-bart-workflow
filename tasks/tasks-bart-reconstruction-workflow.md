@@ -2,99 +2,102 @@
 
 Source: [Product Requirements Document](./prd-bart-reconstruction-workflow.md)
 
-This task list is based on the reviewed PRD. It preserves the manual-before-automation
-sequence, keeps unresolved scientific and interface decisions at the stage where they
-are needed, and records the approved FR-32 behavior while keeping implementation
-details staged. Tasks remain
-unchecked until the corresponding work is completed and reviewed.
+**Status:** Blocks 1–10 are completed under the owner-approved delivery scope.
+
+This record preserves the original task sequence, responsibilities, approvals,
+and reported evidence. Stage-specific notes distinguish what was known at each
+checkpoint from later implementation and execution. Completion applies to the
+documented scope and does not establish general scientific validation.
+For current usage, see the
+[operator guide](../docs/tutorials/automated-cartesian-workflow.md).
 
 ## Tasks
 
 - [x] **1.0 Define and Review the Synthetic 2D Preparation Case**
-  - [x] **1.1 [Copilot] Compile the open decisions required for the first synthetic 2D case**  
+  - [x] **1.1 [Copilot] Compile the open decisions required for the first synthetic 2D case**\
     Identify the unresolved choices for phantom definition, image dimensions, sampling configuration, Cartesian full-sampling status, channel count, channel handling, authoritative files, mandatory checks, and preparation records without assigning values.
-  - [x] **1.2 [Copilot] Prepare and explain the proposed synthetic 2D preparation and regeneration procedure**  
+  - [x] **1.2 [Copilot] Prepare and explain the proposed synthetic 2D preparation and regeneration procedure**\
     Develop a future technical proposal covering the candidate synthetic case, preparation and regeneration commands, required inputs, expected outputs, mandatory checks, and minimum execution record, without selecting the scientific values in this task-planning response.
     **Dependency:** 1.1
-  - [x] **1.3 [Copilot] Review the proposed preparation procedure against the PRD and repository boundaries**  
+  - [x] **1.3 [Copilot] Review the proposed preparation procedure against the PRD and repository boundaries**\
     Check that the proposal separates synthetic preparation from reconstruction, uses BART-generated synthetic material, preserves the reference, includes regeneration verification, and does not rely on experimental data, extraction code, `.h5` conversion, or unapproved generalizations.
-    **Dependency:** 1.2  
+    **Dependency:** 1.2\
     **Review record:** The executed procedure used synthetic BART data, kept preparation separate from reconstruction, preserved inputs in separate generation directories, regenerated the reference and k-space, and stayed within the documented scope. Copilot prepared the proposal; ChatGPT performed static review; Ricardo reviewed and executed the procedure. The case-specific execution evidence and limitations are summarized in this task list and in the preserved stage-specific records.
-  - [x] **1.4 [Ricardo] Review, adjust, and approve the proposed synthetic 2D preparation and regeneration procedure**  
+  - [x] **1.4 [Ricardo] Review, adjust, and approve the proposed synthetic 2D preparation and regeneration procedure**\
     Review Copilot’s technical proposal, decide the required adjustments, and approve the commands, inputs, outputs, checks, regeneration procedure, and minimum record that will later be executed.
     **Dependency:** 1.3
-  - [x] **1.5 [Ricardo] Prepare, regenerate, and verify the approved synthetic 2D case**  
+  - [x] **1.5 [Ricardo] Prepare, regenerate, and verify the approved synthetic 2D case**\
     After the preparation and regeneration procedure, commands, inputs, outputs, checks, and minimum record have been documented and reviewed in 1.2–1.4, execute that procedure and verify that the regenerated reference, corresponding k-space, and required metadata match the intended case.
-    **Dependency:** 1.4  
+    **Dependency:** 1.4\
     **Evidence:** Ricardo reported five successful preparation stages for each generation and exact `MATCH` results with exit code `0` for all four corresponding reference and k-space files. The evidence remains separate from the reusable tutorial.
 
 - [x] **2.0 Establish and Review the Manual Cartesian 2D Tutorial**
-  - [x] **2.1 [Copilot] Draft the complete manual 2D tutorial structure**  
+  - [x] **2.1 [Copilot] Draft the complete manual 2D tutorial structure**\
     Organize the tutorial from synthetic preparation and regeneration through k-space generation, BART reconstruction, output checks, visual comparison, preliminary quantitative comparison, and evidence recording.
     **Dependency:** 1.4
-  - [x] **2.2 [Copilot] Document the reviewed manual procedure and its expected evidence**  
+  - [x] **2.2 [Copilot] Document the reviewed manual procedure and its expected evidence**\
     Describe each future command, input, output, relevant parameter, expected check, figure, and observation without inventing undecided values or claiming execution.
-    **Dependency:** 2.1  
-    **Status:** Complete. The integrated simplified tutorial was reviewed for the manual reconstruction and reconstruction-output-check sequence. Visual and quantitative comparisons remain pending their respective review.
-  - [x] **2.3 [Ricardo] Review the manual commands and BART procedure**  
+    **Dependency:** 2.1\
+    **Status:** Complete. The integrated simplified tutorial was reviewed for the manual reconstruction and reconstruction-output-check sequence. Visual and quantitative comparisons were reviewed and performed later under Block 4.
+  - [x] **2.3 [Ricardo] Review the manual commands and BART procedure**\
     Confirm that the proposed manual sequence represents the intended BART procedure and identify changes required before execution.
-    **Dependency:** 2.2  
+    **Dependency:** 2.2\
     **Status:** Complete. Ricardo confirmed the simplified manual procedure for this synthetic 2D case, including use of the existing `generation-01` preparation and a new reconstruction output directory.
-  - [x] **2.4 [Ricardo] Confirm the tutorial’s execution and evidence-recording format**  
+  - [x] **2.4 [Ricardo] Confirm the tutorial’s execution and evidence-recording format**\
     Approve how commands, configurations, checks, outputs, figures, observations, regeneration verification, and limitations will be recorded for the first case.
-    **Dependency:** 2.3  
+    **Dependency:** 2.3\
     **Status:** Complete. Ricardo confirmed the brief record format in the integrated tutorial.
-  - [x] **2.5 [Copilot] Produce the reviewed 2D tutorial draft for execution**  
+  - [x] **2.5 [Copilot] Produce the reviewed 2D tutorial draft for execution**\
     Deliver a complete human-readable procedure that integrates the reviewed preparation and regeneration block, can be executed without undocumented interactive steps, and clearly marks any remaining decision or review gate.
-    **Dependency:** 2.4 and 1.5  
-    **Status:** Complete. The simplified tutorial is integrated and reviewed for the reconstruction and reconstruction-output-check execution; visual and quantitative comparisons remain explicitly pending.
+    **Dependency:** 2.4 and 1.5\
+    **Status:** Complete. The simplified tutorial was integrated and reviewed for reconstruction and reconstruction-output checking. The subsequent visual and quantitative comparisons are recorded under Block 4.
 
 - [x] **3.0 Execute and Document the Manual Synthetic 2D Reconstruction**
-  - [x] **3.1 [Ricardo] Execute the reviewed manual 2D reconstruction procedure**  
+  - [x] **3.1 [Ricardo] Execute the reviewed manual 2D reconstruction procedure**\
     Run the approved tutorial using the verified prepared synthetic inputs and preserve the source inputs and generated outputs in a distinct case or run location.
-    **Dependency:** 2.5  
+    **Dependency:** 2.5\
     **Evidence:** Ricardo executed BART in `manual-2d-01` using the existing `generation-01` preparation; `reconstruction.log` records exit code `0`.
-  - [x] **3.2 [Ricardo] Perform the required manual-stage checks**  
+  - [x] **3.2 [Ricardo] Perform the required manual-stage checks**\
     Verify that each stage produced the expected files and data needed by the next stage, including the reference, k-space, reconstruction input, and BART reconstruction output.
-    **Dependency:** 3.1  
+    **Dependency:** 3.1\
     **Evidence:** `reconstruction-check.txt` reports `VALID` for 64 × 64 dimensions, singleton trailing axes, correct size, and finite values, with exit code `0`.
-  - [x] **3.3 [Ricardo] Capture manual 2D execution evidence**  
+  - [x] **3.3 [Ricardo] Capture manual 2D execution evidence**\
     Record the executed commands, effective settings, checks, produced outputs, figures, observed failures, and corrections.
-    **Dependency:** 3.2  
+    **Dependency:** 3.2\
     **Evidence:** The `manual-2d-01` directory contains the reconstruction, output-check, visual-generation, and quantitative-comparison records; its existing `run-record.md` was not modified.
-  - [x] **3.4 [Copilot] Review the recorded evidence for completeness and traceability**  
+  - [x] **3.4 [Copilot] Review the recorded evidence for completeness and traceability**\
     Check that the record distinguishes preparation from reconstruction, includes the regeneration verification from 1.5, and does not present exploratory evidence as general validation.
-    **Dependency:** 3.3  
+    **Dependency:** 3.3\
     **Status:** Static review completed. The records distinguish the reused preparation from reconstruction and preserve the historical regeneration evidence separately.
-  - [x] **3.5 [Ricardo] Confirm the manual 2D execution record**  
+  - [x] **3.5 [Ricardo] Confirm the manual 2D execution record**\
     Review the evidence and identify whether the manual tutorial execution is complete, needs correction, or must be repeated.
-    **Dependency:** 3.4  
+    **Dependency:** 3.4\
     **Status:** Complete. Ricardo confirmed that the available records sufficiently document the reconstruction, structural check, figure generation, and quantitative result for this case. This does not establish clean-checkout reproduction or general validation.
 
 - [x] **4.0 Define and Perform Reconstruction-to-Reference Comparison**
-  - [x] **4.1 [Copilot] Identify the pending decisions for the preliminary 2D comparison**  
+  - [x] **4.1 [Copilot] Identify the pending decisions for the preliminary 2D comparison**\
     List the metric, calculation procedure, preprocessing, normalization, cropping, masking, alignment, and reporting choices required before the comparison is performed.
-    **Dependency:** 3.5  
+    **Dependency:** 3.5\
     **Status:** Complete. The tutorial identifies representation, preprocessing, normalization, alignment, reporting, tolerance, and pass/fail decisions before execution.
-  - [x] **4.2 [Copilot] Propose and explain the preliminary 2D reference-comparison method**  
+  - [x] **4.2 [Copilot] Propose and explain the preliminary 2D reference-comparison method**\
     Prepare a technical proposal for the visual and preliminary quantitative comparison, including the candidate metric, calculation procedure, preprocessing, normalization, cropping, masking, alignment, reporting fields, and limitations, without selecting final values or establishing tolerances.
-    **Dependency:** 4.1  
+    **Dependency:** 4.1\
     **Status:** Complete. The tutorial documents the visual proposal and the complex relative L2 candidate without importing exploratory values or acceptance criteria.
-  - [x] **4.3 [Ricardo] Review, adjust, and approve the preliminary 2D reference-comparison method**  
+  - [x] **4.3 [Ricardo] Review, adjust, and approve the preliminary 2D reference-comparison method**\
     Review Copilot’s proposed visual and quantitative comparison method, decide the necessary adjustments, and approve the method for execution without treating it as general validation.
-    **Dependency:** 4.2  
+    **Dependency:** 4.2\
     **Status:** Complete. Ricardo approved the visual method: two magnitude panels, shared grayscale limits from zero to the reference maximum, and visual-only `abs(array).T` transposition. Ricardo accepted the clipping warning as a presentation limitation. Ricardo also approved the complex relative L2 method on original complex arrays without preprocessing, tolerance, or pass/fail criterion.
-  - [x] **4.4 [Ricardo] Perform the 2D visual comparison**  
+  - [x] **4.4 [Ricardo] Perform the 2D visual comparison**\
     Inspect and compare the manual reconstruction with the known synthetic reference using the reviewed visual procedure and preserve the resulting figures or observations.
-    **Dependency:** 4.3  
+    **Dependency:** 4.3\
     **Evidence:** Ricardo generated the two-panel PNG with exit code `0` and shared it; ChatGPT reviewed the PNG. The visual log reports reconstruction values above the display maximum and clipping. No personal visual observations are attributed to Ricardo.
-  - [x] **4.5 [Ricardo] Perform the preliminary quantitative 2D comparison**  
+  - [x] **4.5 [Ricardo] Perform the preliminary quantitative 2D comparison**\
     Calculate and record the observed difference using the reviewed metric and calculation procedure, without presenting the result as general validation.
-    **Dependency:** 4.3  
+    **Dependency:** 4.3\
     **Evidence:** `quantitative-comparison.txt` records complex relative L2 error `1.442448308e-07`, exit code `0`, original complex arrays, no preprocessing, and no tolerance or pass/fail criterion.
-  - [x] **4.6 [Copilot] Review the combined 2D tutorial evidence**  
+  - [x] **4.6 [Copilot] Review the combined 2D tutorial evidence**\
     Confirm that Tasks 1.0–4.0 collectively cover preparation, regeneration verification, tutorial documentation, manual execution, visual comparison, preliminary quantitative comparison, and the distinction between case-specific evidence and general validation.
-    **Dependency:** 4.4 and 4.5  
+    **Dependency:** 4.4 and 4.5\
     **Status:** Complete. Static review confirmed that preparation/regeneration, reconstruction, structural checking, visual figure generation, and quantitative comparison remain distinct from general validation.
 
 - [x] **5.0 Establish, Review, Execute, and Record the Manual Cartesian 3D Procedure**
@@ -182,15 +185,15 @@ unchecked until the corresponding work is completed and reviewed.
     **Review:** Complete static review of the tutorial, local preparation records, reconstruction run record, headers and available logs found the manual CS prerequisite sufficiently established for the next planning gate. The evidence remains case-specific and does not establish convergence, a quality threshold, general validation or clean-checkout reproducibility.
 
 - [x] **7.0 Design and Implement the Python Automation Equivalent**
-  **Completion:** Complete. Tasks 7.1–7.12 are complete, with implementation, static review, owner-run executions, comparison proposal, reported automated reference evaluations, and evidence review recorded below. This closes Block 7 only; Tasks 8.0 onward remain open. The final operator guide `docs/automated-workflow.md` remains a later documentation deliverable and is not claimed as created here.
+  **Completion:** Complete. Tasks 7.1–7.12 are complete, with implementation, static review, owner-run executions, comparison proposal, reported automated reference evaluations, and evidence review recorded below. This records Block 7 completion; subsequent comparison, intervention, and environment evidence appears in Blocks 8–10. Current usage is documented in the [operator guide](../docs/tutorials/automated-cartesian-workflow.md).
   - [x] **7.1 [Copilot] Confirm the manual-procedure readiness gate required by FR-22**\
     Verify that the fully sampled Cartesian 2D, fully sampled Cartesian 3D, and Cartesian 3D compressed-sensing manual procedures have each been established, reviewed, executed, and documented before their equivalent automation is developed.
     **Dependency:** 4.6, 5.10, and 6.10
-    **Review:** Complete. Static review of [the manual Cartesian 2D tutorial](../docs/tutorials/manual-cartesian-2d.md), [the manual Cartesian 3D tutorial](../docs/tutorials/manual-cartesian-3d.md), [the manual Cartesian 3D compressed-sensing tutorial](../docs/tutorials/manual-cartesian-3d-cs.md), [the PRD FR-22 requirement](./prd-bart-reconstruction-workflow.md#python-automation), [the task evidence for 4.6, 5.10, and 6.10](./tasks-bart-reconstruction-workflow.md), [the README evidence summary](../README.md#available-evidence), and [the AI-use record](../AI_USE.md) confirmed the readiness gate for fully sampled Cartesian 2D, fully sampled Cartesian 3D, and Cartesian 3D CS. Each case has a documented and reviewed procedure; preparation/regeneration and structural checks; a reported manual reconstruction and output check; visual and quantitative reference-comparison records; and preserved case-specific evidence. Operational results, Ricardo's observations, and quality interpretation remain distinct. This review did not execute or reproduce any procedure, add a tolerance, establish quality acceptance, or close 7.0; it confirms only the FR-22 prerequisite for deriving equivalent automation.
+    **Review:** Complete. Static review of [the manual Cartesian 2D tutorial](../docs/tutorials/manual-cartesian-2d.md), [the manual Cartesian 3D tutorial](../docs/tutorials/manual-cartesian-3d.md), [the manual Cartesian 3D compressed-sensing tutorial](../docs/tutorials/manual-cartesian-3d-cs.md), [the PRD FR-22 requirement](./prd-bart-reconstruction-workflow.md#43-python-automation), [the task evidence for 4.6, 5.10, and 6.10](./tasks-bart-reconstruction-workflow.md), [the README evidence summary](../README.md#available-evidence), and [the AI-use record](../AI_USE.md) confirmed the readiness gate for fully sampled Cartesian 2D, fully sampled Cartesian 3D, and Cartesian 3D CS. Each case has a documented and reviewed procedure; preparation/regeneration and structural checks; a reported manual reconstruction and output check; visual and quantitative reference-comparison records; and preserved case-specific evidence. Operational results, Ricardo's observations, and quality interpretation remain distinct. This review did not execute or reproduce any procedure, add a tolerance, establish quality acceptance, or close 7.0; it confirms only the FR-22 prerequisite for deriving equivalent automation.
   - [x] **7.2 [Copilot] Derive automation behavior from the reviewed manual procedures**\
     Identify the required input inspection, explicit configuration, reconstruction invocation, output handling, run association, optional figure generation, and error-reporting behaviors without fixing module names, function names, or configuration formats prematurely.
     **Dependency:** 7.1
-    **Proposal:** Complete. [Proposed Python automation behavior](../docs/python-automation-behavior.md) derives the seven required behavior areas from the reviewed manual procedures and applicable PRD requirements. It covers prepared BART-compatible k-space inputs, explicit sampling information and known acquisition acceleration, case-specific reconstruction inputs and checks, source preservation, separate run outputs, effective-setting traceability, optional non-interactive figures, and detectable problem-reporting points. The proposal does not implement code, select new defaults, fix interfaces or configuration formats, or approve FR-32; these decisions remain subject to Ricardo's review in 7.3 and later tasks.
+    **Proposal:** Complete. [Reviewed Python automation behavior](../docs/python-automation-behavior.md) derives the seven required behavior areas from the reviewed manual procedures and applicable PRD requirements. It covers prepared BART-compatible k-space inputs, explicit sampling information and known acquisition acceleration, case-specific reconstruction inputs and checks, source preservation, separate run outputs, effective-setting traceability, optional non-interactive figures, and detectable problem-reporting points. The original proposal did not implement code, select new defaults, fix interfaces or configuration formats, or approve FR-32. Those decisions were addressed through Ricardo's review in 7.3 and the subsequent approval and implementation tasks.
   - [x] **7.3 [Ricardo] Review the proposed automation decisions**\
     Review which information may be read or checked from supported inputs, which decisions must remain explicit configuration, and how the terminal workflow should be invoked non-interactively.
     **Dependency:** 7.2
@@ -204,9 +207,9 @@ unchecked until the corresponding work is completed and reviewed.
     **Dependency:** 7.4
     **Review:** Complete. Ricardo approved the FR-32 policy: mandatory operation or check failures stop dependent stages; actual operation and subsequent check results are recorded separately; inputs, records, and produced files are preserved; destination collisions fail explicitly without interaction, overwrite, or automatic reuse; no automatic retries, parameter changes, alternate routes, or deletion occur; mandatory success returns `0`, mandatory failure returns non-zero, and optional figure-only failures are reported separately without invalidating a valid reconstruction.
   - [x] **7.6 [Copilot] Implement the reviewed Python automation in the existing repository areas**
-    Add only the reviewed automation under the repository’s existing `src/`, `configs/`, `tests/`, `scripts/`, and `environment/` organization as appropriate, without fixing module names, function names, or architecture solely to satisfy the task template.
+    Add only the reviewed automation under the repository’s `src/`, `tests/`, `scripts/`, and `environment/` areas as appropriate, without fixing module names, function names, or architecture solely to satisfy the task template.
     **Dependency:** 7.5
-    **Progress:** Implementation complete; static review found no remaining functional implementation gap within Task 7.6. [`src/bart_workflow.py`](../src/bart_workflow.py) provides reusable `run_reconstruction` and a terminal entry point for prepared BART k-space: fully sampled single-channel Cartesian 2D/3D inverse-FFT routes and Cartesian 3D CS with supplied sensitivity maps or explicitly requested `ecalib`. It supports one ESPIRiT map set, the reviewed `manual-cartesian-3d-cs` profile, and explicit `provided` or `bart-pattern` sampling sources. Optional reconstruction figures are saved non-interactively. Defaults, effective settings, source semantics, and limitations are documented in [`src/README.md`](../src/README.md) and [`docs/python-automation-behavior.md`](../docs/python-automation-behavior.md). After k-space validation, the `runtime-environment` stage records the Python executable/version, imported NumPy version, OS details and architecture, configured BART executable, and the `version -V` command, exit code, and response; `bart-version.log` is mandatory, and a query or log-write failure stops dependent processing and is recorded. Matplotlib is imported and versioned only in the requested optional figure path. This implementation-status assessment is distinct from execution evidence: Ricardo's latest 7.8 report exercises the version query and automated `bart-pattern` route in one synthetic case, while the earlier local runs recorded below predate the runtime-environment stage. The static-check matrix is recorded under 7.7. The delivery scope remains fully sampled Cartesian 2D and 3D plus Cartesian 3D CS; Cartesian 2D CS and radial are out of scope, and multiple map sets remain unsupported. Automated reference evaluations using the existing tutorial blocks are recorded under Tasks 7.10–7.12; no general comparison CLI was added to this implementation. The [automated Cartesian workflow tutorial](../docs/tutorials/automated-cartesian-workflow.md) documents how to use the current interface; drafting it does not claim that its examples were executed. The separate final operator guide `docs/automated-workflow.md` remains a distinct planned documentation deliverable and is not a functional implementation gap for this task.
+    **Progress:** Implementation complete; static review found no remaining functional implementation gap within Task 7.6. [`src/bart_workflow.py`](../src/bart_workflow.py) provides reusable `run_reconstruction` and a terminal entry point for prepared BART k-space: fully sampled single-channel Cartesian 2D/3D inverse-FFT routes and Cartesian 3D CS with supplied sensitivity maps or explicitly requested `ecalib`. It supports one ESPIRiT map set, the reviewed `manual-cartesian-3d-cs` profile, and explicit `provided` or `bart-pattern` sampling sources. Optional reconstruction figures are saved non-interactively. Defaults, effective settings, source semantics, and limitations are documented in [`src/README.md`](../src/README.md) and [`docs/python-automation-behavior.md`](../docs/python-automation-behavior.md). After k-space validation, the `runtime-environment` stage records the Python executable/version, imported NumPy version, OS details and architecture, configured BART executable, and the `version -V` command, exit code, and response; `bart-version.log` is mandatory, and a query or log-write failure stops dependent processing and is recorded. Matplotlib is imported and versioned only in the requested optional figure path. This implementation-status assessment is distinct from execution evidence: Ricardo's latest 7.8 report exercises the version query and automated `bart-pattern` route in one synthetic case, while the earlier local runs recorded below predate the runtime-environment stage. The static-check matrix is recorded under 7.7. The delivery scope remains fully sampled Cartesian 2D and 3D plus Cartesian 3D CS; Cartesian 2D CS and radial are out of scope, and multiple map sets remain unsupported. Automated reference evaluations using the existing tutorial blocks are recorded under Tasks 7.10–7.12; no general comparison CLI was added to this implementation. The [automated Cartesian workflow tutorial](../docs/tutorials/automated-cartesian-workflow.md) documents how to use the current interface; drafting it does not claim that its examples were executed. This tutorial is the current operator guide.
     **Manual evidence:** Ricardo reported a BART v1.0.00 run using `$HOME/bart-learning/bart-workflow-preparations/generation-3d-ecalib-01/kspace_undersampled` and the preserved `$HOME/bart-learning/bart-workflow-preparations/generation-3d-cs-01/mask3d`, with output under `$HOME/bart-learning/bart-workflow-reconstructions/manual-3d-ecalib-01`. The input was 64 × 64 × 64 with eight channels and singleton later axes. The mask check reported 37,312 acquired and 224,832 omitted spatial positions, exact acquired-value equality across all channels, zeros at omitted positions, and a fully sampled 64 × 16 × 16 center. Ricardo reported `ecalib -r 64:16:16 -k 6:6:6 -t 0.001 -c 0.8 -m 1` returning `0`; generated sensitivity and eigenvalue pairs passed dimensions, binary-size, and finite-value checks, the sensitivity maps were not completely zero, and one ESPIRiT set was used for eight channels. The subsequent `pics --fista --wavelet dau2 -R W:7:0:0.01 -i 100 -s 0.95 -n -w 1` run used the preserved mask and generated maps and returned `0`. Ricardo reports that the reconstruction passed the existing structural check as 64 × 64 × 64, singleton on later axes, complex64 and finite. This is owner-reported manual evidence for that synthetic case only; the automated results are recorded separately below. ChatGPT guided the manual execution, and Ricardo executed and supplied the results.
     **Automated execution and comparison evidence:** Ricardo reported running the Python workflow locally with the same k-space and mask, writing to `$HOME/bart-learning/bart-workflow-reconstructions/automated-3d-ecalib-01`; the complete invocation returned `0`. The generated `ecalib.log` records BART code `0` and `-r 64:16:16 -k 6:6:6 -t 0.001 -c 0.8 -m 1`. The `pics` invocation used generated sensitivities from the automated directory, the supplied mask and k-space, and `--fista --wavelet dau2 -R W:7:0:0.01 -i 100 -s 0.95 -n -w 1.0`; its `reconstruction.log` records code `0`. Ricardo reports that `stage-records.json` contains eight successful stages, each with code `0`: `input-inspection`, `sampling-check`, `ecalib-input-check`, `ecalib`, `ecalib-output-check`, `sampling-and-sensitivity-checks`, `reconstruction`, and `reconstruction-output-check`. Calibration and reconstruction `log_error` values are `null`; effective settings and generated-map paths are recorded. Ricardo's `cmp` comparisons between the manual and automated run directories returned `0` for `sensitivities.cfl`, `eigenvalues.cfl`, and `reconstruction.cfl`, establishing byte-for-byte identity for those three files in this case. This is not an automated comparison to a synthetic reference, general validation, ARC execution, convergence evidence, or scientific quality acceptance. ChatGPT statically reviewed the implementation and guided execution and comparisons; Ricardo executed and provided results; Copilot implemented the route and is applying this documentary consolidation.
   - [x] **7.7 [Copilot] Prepare static checks for the automated workflow**
@@ -262,7 +265,7 @@ unchecked until the corresponding work is completed and reviewed.
     **Review:** Complete. The reported input pairs, case-specific evaluation directories, quantitative and visual records, figures, results, and exit codes cover the three proposed automatic-reference comparisons. They are recorded separately from the prior manual-to-automated `.cfl` comparisons and the manual-to-reference results. No calculation or figure-generation failure was reported (each code was `0`), and no further evidence required by this task's criterion is identified as missing. Remaining interpretation limits are explicit: figures and human observations cover only the reviewed views, no tolerance or quality acceptance was applied, the CS result is the original single-channel case, and the multichannel `ecalib` case was not compared to a reference. This review does not claim general scientific validation or ARC execution.
 
 - [x] **8.0 Compare Manual and Automated Reconstruction Routes**
-  **Completion:** Complete. Tasks 8.1–8.7 define and approve the conditions and binary method, transparently reuse the three preserved manual–automated executions, record the historical binary results and Ricardo's direct visual observations, and complete the evidence review. No new reconstruction is claimed. The operator guide remains a later documentation deliverable.
+  **Completion:** Complete. Tasks 8.1–8.7 define and approve the conditions and binary method, transparently reuse the three preserved manual–automated executions, record the historical binary results and Ricardo's direct visual observations, and complete the evidence review. No new reconstruction is claimed. The [operator guide](../docs/tutorials/automated-cartesian-workflow.md) documents use of the implemented workflow.
   - [x] **8.1 [Copilot] Define the comparison conditions for each reconstruction case**
     Identify the prepared inputs, effective configurations, requested outputs, commands or invocations, and records required to compare the three delivery cases without selecting new scientific values implicitly.
     **Dependency:** 7.12
@@ -290,7 +293,7 @@ unchecked until the corresponding work is completed and reviewed.
   - [x] **8.7 [Copilot] Review the route-comparison records**
     Verify that each record identifies the case, shared prepared inputs, effective settings, requested outputs, produced outputs, comparison method, observed differences, and limitations, and that these records remain separate from reference comparisons and operator-intervention measurements.
     **Dependency:** 8.6
-    **Review:** Complete. The behavior record identifies, for each case, the shared inputs, effective operation/settings, requested manual and automated reconstruction pairs, existing structural checks, historical `.cfl` comparison and reported code, header findings, and direct visual result. It distinguishes prior binary comparisons from the current visual inspection, both from Task 7.11 reference evaluations and its observations, and both from future operator-intervention measurement. Header review confirms compatible dimensions, effective commands/settings, declared BART creator version, and expected output-path provenance. Limits remain explicit: the visual review covers only the displayed views; no L2 error, tolerance, scientific pass/fail, or complete retrospective runtime-environment record is claimed. The separate multichannel `ecalib` and automated-to-automated sampling-variant results are not substituted for these pairs.
+    **Review:** Complete. The behavior record identifies, for each case, the shared inputs, effective operation/settings, requested manual and automated reconstruction pairs, existing structural checks, historical `.cfl` comparison and reported code, header findings, and direct visual result. It distinguishes prior binary comparisons from the current visual inspection, both from Task 7.11 reference evaluations and its observations, and both from the later operator-intervention measurements in Block 9. Header review confirms compatible dimensions, effective commands/settings, declared BART creator version, and expected output-path provenance. Limits remain explicit: the visual review covers only the displayed views; no L2 error, tolerance, scientific pass/fail, or complete retrospective runtime-environment record is claimed. The separate multichannel `ecalib` and automated-to-automated sampling-variant results are not substituted for these pairs.
 
 - [x] **9.0 Measure Operator Intervention and Operational Outcomes**
   **Completion:** Complete. Tasks 9.1–9.6 are documented and supported by the approved protocol, checklist, Ricardo's reported paired-run evidence, the reviewed results report, and the independent 2D tutorial evidence. The outcome is limited to human-action counts under the protocol; it does not establish time savings, image quality, or ARC results.
@@ -312,18 +315,18 @@ unchecked until the corresponding work is completed and reviewed.
   - [x] **9.5 [Ricardo] Calculate and review operator-intervention outcomes**
     Produce the approved absolute and percentage comparisons, if applicable, and review whether the evidence supports an operational observation without overstating causality or generality.
     **Dependency:** 9.4
-    **Results:** Complete. [The results report](../docs/operator-intervention-results.md) records Cartesian 2D, Cartesian 3D, and original Cartesian 3D CS at M=5, A=3, difference 2, and 40% each; multichannel Cartesian 3D CS at M=11, A=3, difference 8, and 72.73%. Totals are M=26, A=12, difference 14, and 53.85%, calculated as `100 × (26 − 12) / 26`. The 58-row ledger contains 38 counted actions: 28 documented and 10 confirmed later by Ricardo; its other 20 rows describe activities that add no counted human intervention. Interpretation is limited to action counts under the approved protocol, not elapsed time, image quality, or ARC performance.
+    **Results:** Complete. [The results report](../results/operator-intervention/operator-intervention-results.md) records Cartesian 2D, Cartesian 3D, and original Cartesian 3D CS at M=5, A=3, difference 2, and 40% each; multichannel Cartesian 3D CS at M=11, A=3, difference 8, and 72.73%. Totals are M=26, A=12, difference 14, and 53.85%, calculated as `100 × (26 − 12) / 26`. The 58-row ledger contains 38 counted actions: 28 documented and 10 confirmed later by Ricardo; its other 20 rows describe activities that add no counted human intervention. Interpretation is limited to action counts under the approved protocol, not elapsed time, image quality, or ARC performance.
   - [x] **9.6 [Copilot] Confirm that intervention measurement did not block the initial 2D tutorial**
     Verify that the first tutorial and its preliminary reference comparison were completed independently of the later operational measurement protocol.
     **Dependency:** 4.6 and 9.5
     **Review:** Complete. Task 4.6 records completion and review of the initial 2D preparation, manual reconstruction, structural check, visual comparison, and preliminary quantitative comparison in Tasks 1.0–4.5. The [manual Cartesian 2D tutorial](../docs/tutorials/manual-cartesian-2d.md) documents the reconstruction/output check and its separate reference-comparison sections. This evidence predates the later Block 9 protocol and shows the initial tutorial and comparison were completed independently; no new date is assigned here.
 
 - [x] **10.0 Consolidate Verification Evidence and Reproducibility Records**
-  **Completion:** Complete under the revised delivery scope approved by Ricardo on 2026-11-26. The evidence package links the completed synthetic procedures and comparisons and operator-intervention results in Blocks 7–9 with owner-reported local acquired-data use, use from a separate clean local Python environment, one ARC Slurm run, and local download and visual review. It separates script configuration, repository records, and owner-reported outcomes. See the [environment validation results](../docs/environment-validation-results.md). This closure does not claim unreported execution metrics, scientific image-quality acceptance, or output equivalence between machines.
+  **Completion:** Complete under the revised delivery scope approved by Ricardo on 2026-11-26. The evidence package links the completed synthetic procedures and comparisons and operator-intervention results in Blocks 7–9 with owner-reported local acquired-data use, use from a separate clean local Python environment, one ARC Slurm run, and local download and visual review. It separates script configuration, repository records, and owner-reported outcomes. See the [environment validation results](../results/environment-validation/environment-validation-results.md). This closure does not claim unreported execution metrics, scientific image-quality acceptance, or output equivalence between machines.
   - [x] **10.1 [Copilot] Define the evidence index across all workflow stages**
     Organize records for synthetic preparation, regeneration verification, manual procedures, automated procedures, reference comparisons, manual–automated comparisons, operator-intervention measurements, and the approved local and ARC acquired-data workflow checks as separate evidence categories.
 
-    **Evidence:** Blocks 7–9 retain the stage-specific synthetic and operator-intervention records; [environment validation results](../docs/environment-validation-results.md) indexes the local, clean-environment, ARC, transfer, and visual-review reports. **Complete under the revised delivery scope.**
+    **Evidence:** Blocks 7–9 retain the stage-specific synthetic and operator-intervention records; [environment validation results](../results/environment-validation/environment-validation-results.md) indexes the local, clean-environment, ARC, transfer, and visual-review reports. **Complete under the revised delivery scope.**
     **Dependency:** 7.12, 8.7, and 9.5
   - [x] **10.2 [Copilot] Map each record to the relevant PRD requirements**
     Trace planned and completed evidence to applicable requirements, including FR-22, FR-32, FR-33 through FR-40, and the separate comparison obligations.
@@ -336,9 +339,9 @@ unchecked until the corresponding work is completed and reviewed.
     **Review:** Complete. Ricardo's approved closure instruction retains the existing preparation and regeneration evidence in Blocks 7–9 and reports use from a new separate local Python environment; the environment result does not claim that the system or BART was installed or built from scratch. Missing per-run logs are not treated as proof of individual execution details. **Complete under the revised delivery scope.**
     **Dependency:** 10.1
   - [x] **10.4 [Copilot] Identify unresolved decisions and limitations in the final records**
-    Preserve open questions about metrics, tolerances, input semantics, interface details, architecture, and future ARC or HPC use rather than presenting them as resolved.
+    Distinguish implemented interfaces and reviewed methods from remaining limitations in input semantics, scientific acceptance, evidence coverage, and future ARC or HPC use.
 
-    **Evidence:** [Environment validation results](../docs/environment-validation-results.md) identifies missing logs, exit codes, Slurm ID, resource measurements, effective ARC versions, and Git revisions; it also excludes general validation, quality acceptance, Mac/ARC output equivalence, and batch or out-of-scope workflows. Existing metric, tolerance, input-semantics, and scientific limitations remain recorded in Blocks 7–9. **Complete under the revised delivery scope.**
+    **Evidence:** [Environment validation results](../results/environment-validation/environment-validation-results.md) identifies missing logs, exit codes, Slurm ID, resource measurements, effective ARC versions, and Git revisions; it also excludes general validation, quality acceptance, Mac/ARC output equivalence, and batch or out-of-scope workflows. Existing metric, tolerance, input-semantics, and scientific limitations remain recorded in Blocks 7–9. **Complete under the revised delivery scope.**
     **Dependency:** 10.2 and 10.3
   - [x] **10.5 [Ricardo] Review the consolidated evidence package**
     Confirm that the records distinguish reference similarity, manual–automated equivalence, and operator intervention, and that the 64 × 64 exploratory exercise is not presented as general validation or clean-checkout reproduction.
@@ -348,43 +351,21 @@ unchecked until the corresponding work is completed and reviewed.
   - [x] **10.6 [Copilot] Prepare the verification summary for subsequent review**
     Summarize completed checks, observed results, failed or incomplete checks, and remaining decisions without claiming implementation that has not been executed and reviewed.
 
-    **Evidence:** The [environment validation results](../docs/environment-validation-results.md) records the approved scope and evidence limits. The PRD was adjusted only to distinguish this one-off ARC execution from future general deployment and batch support. **Complete under the revised delivery scope.**
+    **Evidence:** The [environment validation results](../results/environment-validation/environment-validation-results.md) records the approved scope and evidence limits. The PRD was adjusted only to distinguish this one-off ARC execution from future general deployment and batch support. **Complete under the revised delivery scope.**
     **Dependency:** 10.5
 
 ## Relevant Files
 
-### Existing files
-
-- [`tasks/prd-bart-reconstruction-workflow.md`](./prd-bart-reconstruction-workflow.md) — Reviewed software requirements, approved FR-32 behavior, FR-22 sequencing constraint, comparison requirements, and staged open questions.
-- [`README.md`](../README.md) — Project scope, current evidence, exploratory 64 × 64 limitation, and repository organization.
-- [`tests/synthetic_2d/README.md`](../tests/synthetic_2d/README.md) — Existing documented synthetic 2D procedure and current limitations.
-- [`scripts/check_fourier_numpy.py`](../scripts/check_fourier_numpy.py) — Existing independent NumPy comparison script; its current 64 × 64 behavior must not be generalized without review.
-- [`scripts/visualize_synthetic.py`](../scripts/visualize_synthetic.py) — Existing synthetic visualization support.
-- [`src/README.md`](../src/README.md) — Current source-area documentation.
-- [`environment-validation-results.md`](../docs/environment-validation-results.md) — Owner-reported local, clean-environment, ARC, transfer, and visual-review evidence and limitations.
-- [`configs/README.md`](../configs/README.md) — Current configuration-area documentation.
-- [`tests/README.md`](../tests/README.md) — Current test-area documentation.
-- [`results/familiarization-2d-20261023/README.md`](../results/familiarization-2d-20261023/README.md) — Existing exploratory 2D evidence and limitations.
-- [`docs/open-questions.md`](../docs/open-questions.md) — Related unresolved project, input, environment, verification, and publication questions.
-- [`docs/operator-intervention-protocol.md`](../docs/operator-intervention-protocol.md) — Approved intervention-counting protocol for Tasks 9.1–9.2; not yet applied to measurement runs.
-- [`docs/operator-intervention-checklist.md`](../docs/operator-intervention-checklist.md) — Task 9.3 checklist with action sequences, operational evidence requirements, and unresolved preparation blockers; no measurements recorded.
-
-### Planned locations, subject to review
-
-- `src/` — Future Python automation, with modules and function names left undefined.
-- `configs/` — Future reviewed configuration material, with format and schema left undefined.
-- `tests/` — Future synthetic fixtures, regression checks, and comparison tests, with case structure left undefined.
-- `scripts/` — Future supporting preparation, evidence, or reporting scripts, if approved.
-- `results/` — Future reviewed run records, figures, and comparison evidence, subject to the repository’s evidence organization.
-- `environment/` — Future dependency or execution documentation, if needed.
-
-### Intentionally undefined until decisions are reviewed
-
-- The concrete Python module and function names.
-- The terminal entry point and command-line argument names.
-- The configuration file format and schema.
-- The run-directory naming convention.
-- The exact metric and calculation procedure.
-- Numerical tolerances and pass/fail criteria.
-- The operator-action counting granularity.
-- The exact 2D, 3D, and compressed-sensing phantom, dimensions, sampling, channels, and BART parameters.
+| Record | Location and purpose |
+|---|---|
+| Requirements and behavior | [PRD](./prd-bart-reconstruction-workflow.md) and [behavior and verification record](../docs/python-automation-behavior.md): scope, decisions, implementation limits, and reported comparisons. |
+| Operator guide | [Automated Cartesian workflow](../docs/tutorials/automated-cartesian-workflow.md): supported inputs, configuration, commands, outputs, and review. |
+| Implementation | [Source overview](../src/README.md), [reconstruction workflow](../src/bart_workflow.py), and [slice viewer](../src/view_bart_slices.py). |
+| Synthetic checks | [Verification overview](../tests/README.md), [2D check procedure](../tests/synthetic_2d/README.md), and [supporting scripts](../scripts/README.md). |
+| Environment | [Environment documentation](../environment/README.md): dependencies, installation records, and recorded versions. |
+| Familiarization evidence | [Original 2D exercise](../results/familiarization-2d-20261023/README.md): exploratory results and their limits. |
+| Intervention method | [Approved protocol](../docs/operator-intervention-protocol.md) and [checklist](../docs/operator-intervention-checklist.md): counting rules and measured action blocks. |
+| Intervention results | [Results report](../results/operator-intervention/operator-intervention-results.md) and [calculation workbook](../results/operator-intervention/operator-intervention-results.xlsx). |
+| Environment-validation results | [Local and ARC evidence](../results/environment-validation/environment-validation-results.md): owner-reported use, transfer, review, and evidence limits. |
+| Report figures and tables | [Report assets](../results/report_assets/README.md): source records and generation instructions. |
+| AI assistance | [AI-use record](../AI_USE.md): material assistance, human review, and execution attribution. |

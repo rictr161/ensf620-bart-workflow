@@ -1,0 +1,5 @@
+case,spatial_dimensions,channels,sampling_input,sensitivity_input,manual_operations,measurement_pairs,source
+Cartesian 2D,64 x 64,1,Fully sampled,Not required,fft -i -u 3,1,docs/operator-intervention-protocol.md section 2
+Cartesian 3D,64 x 64 x 64,1,Fully sampled,Not required,fft -i -u 7,1,docs/operator-intervention-protocol.md section 2
+Original 3D CS,64 x 64 x 64,1,Supplied binary mask,Supplied constant sensitivity map,pics,1,docs/operator-intervention-protocol.md section 2
+Extended 3D CS,64 x 64 x 64,8,Estimated with BART pattern,ecalib with one ESPIRiT map set,pattern; ecalib; pics,1,docs/operator-intervention-protocol.md section 2

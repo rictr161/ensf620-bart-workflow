@@ -1,0 +1,5 @@
+case,manual_actions,automated_actions,measurement_pairs,source
+Cartesian 2D,5,3,1,docs/operator-intervention-results.xlsx Results A7:E7 and Actions
+Cartesian 3D,5,3,1,docs/operator-intervention-results.xlsx Results A8:E8 and Actions
+Original 3D CS,5,3,1,docs/operator-intervention-results.xlsx Results A9:E9 and Actions
+Extended 3D CS,11,3,1,docs/operator-intervention-results.xlsx Results A10:E10 and Actions

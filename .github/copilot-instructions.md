@@ -1,106 +1,81 @@
 # Repository instructions
 
-## Reading order and document authority
+## Context and authority
 
-Read the following documents before proposing changes:
+Read the [README](../README.md), [data contract](../docs/DATA_CONTRACT.md),
+[decision register](../docs/DATA_CONTRACT_DECISIONS.md), and
+[handoff](../docs/copilot-handoff.md) before proposing changes.
 
-1. [README.md](../README.md) for the project overview, current status and evidence.
-2. [docs/DATA_CONTRACT.md](../docs/DATA_CONTRACT.md) and
-   [docs/DATA_CONTRACT_DECISIONS.md](../docs/DATA_CONTRACT_DECISIONS.md) for the
-   accepted AI access/action policy, acceptance record and boundary decisions.
-3. [tasks/prd-bart-reconstruction-workflow.md](../tasks/prd-bart-reconstruction-workflow.md)
-   for software requirements, proposed behavior and stage-specific open questions.
-   Its status is **Reviewed draft for task planning**.
-4. [docs/project-context.md](../docs/project-context.md),
-   [docs/input-inventory.md](../docs/input-inventory.md) and
-   [docs/open-questions.md](../docs/open-questions.md) for project planning,
-   reported input availability and unresolved questions.
-5. [docs/data-and-ai-boundaries.md](../docs/data-and-ai-boundaries.md) for
-   supporting workspace separation and data handling notes.
-6. [docs/copilot-handoff.md](../docs/copilot-handoff.md) for collaboration context.
+Use the [PRD](../tasks/prd-bart-reconstruction-workflow.md),
+[task record](../tasks/tasks-bart-reconstruction-workflow.md),
+[workflow guide](../docs/tutorials/automated-cartesian-workflow.md), and
+[input inventory](../docs/input-inventory.md) for the affected work.
+Requirements and historical plans do not establish implementation or execution;
+consult the source and the corresponding evidence records.
 
-The accepted **ENSF620-BART-DC v0.3.0** is the primary policy for AI access and
-actions and takes precedence over these instructions and supporting guidance on
-those subjects. The contract and its decision register do not define the software
-specification or evaluation protocol. The PRD records planned software behavior;
-its presence does not authorize implementation or resolve its open decisions.
+ENSF620-BART-DC v0.3.0 is the accepted AI access/action policy and takes
+precedence over this supporting guidance on those subjects. It does not define
+reconstruction settings or evaluation criteria. Reading documentation does not
+authorize implementation, commands, or access to other material.
 
-Consult [environment/local-macos.md](../environment/local-macos.md) and
-[tests/synthetic_2d/README.md](../tests/synthetic_2d/README.md) for the recorded
-environment and existing synthetic procedure. These references do not authorize
-command execution.
+## Implemented scope
 
-## Scope and status
+Python coordinates existing BART operations through a non-interactive CLI and
+reusable interface. Optional figures are saved without a display; the
+interactive slice viewer is a separate utility.
 
-This is Ricardo's individual ENSF 620 BART workflow project. Python is the primary
-implementation language for Cartesian 2D, Cartesian 3D and Cartesian 3D with
-compressed sensing. The first practical deliverable is the manual synthetic 2D
-tutorial. Establish, review and execute the manual procedures before developing
-their equivalent Python automation, following the PRD's staged questions.
+- Fully sampled Cartesian 2D/3D: single-channel inverse FFT.
+- Cartesian 3D CS: supplied or explicitly estimated sampling information and
+  sensitivity maps, multiple channels, and one ESPIRiT map set.
 
-The planned automation uses a terminal entry point and reusable Python functions,
-without a GUI, windows, dialogs or interactive questions during execution.
-Optional figures are saved for later inspection. Concrete arguments,
-configuration formats and internal architecture remain open.
+Cartesian 2D CS, multiple map sets, non-Cartesian and general 4D reconstruction,
+scanner extraction, `.h5` conversion, changes to BART algorithms, automatic
+parameter optimization, and general HPC/batch deployment are outside scope.
+Do not expand that scope during unrelated maintenance.
 
-Do not expand implementation to radial or 4D, or modify BART algorithms.
-Extraction and `.h5` conversion remain outside the implementation boundary.
-The project context preserves the earlier course evaluation planning, including
-the priority given to one verified 3D manual–automated pair and operator
-intervention as the primary outcome. HPC deployment is outside the initial PRD
-scope; broader evaluation planning does not make it a current implementation task.
+## Review and execution
 
-Only a fully sampled 64 × 64 synthetic Fourier comparison has been observed.
-It is exploratory, not the automated workflow, an experimental 3D baseline or a
-formal pass under a predefined tolerance. Do not describe planned work as executed.
-BART-generated synthetic phantoms are the confirmed development/testing basis for
-matched manual and automated procedures; fixtures, settings, tests and acceptance
-criteria remain undefined and unverified.
+Work within the authorized task and identify affected files. Prepare small,
+reviewable changes. Ricardo controls scientific decisions, reviews changes,
+and performs reconstruction and Git operations. Assistant execution requires
+task-specific authorization under the contract; a documentation request does
+not authorize running project code, tests, installations, or Git operations.
+Do not enable automatic command approval.
 
-## Language and review
+Do not assume that the current session has Ricardo's local environment,
+dependencies, or input files. Report unavailable evidence without searching
+private or unrelated locations.
 
-Write committed notes, code comments, test reports and commit messages in English.
-Conversational explanations for Ricardo may be in Spanish.
+## Evidence and scientific checks
 
-Propose small, explainable changes. State assumptions, affected files and verification
-steps. Ricardo reviews code and runs commands. Do not install software, access
-networks, submit jobs, commit/push, change history or run destructive commands
-without explicit authorization. Do not enable automatic command approval.
+Keep synthetic-reference comparisons, manual–automated output comparisons,
+and operator-intervention measurements distinct. Preserve reported failures,
+missing statuses, and owner-confirmed evidence. Never invent results or change
+tolerances to obtain acceptance. Apply the recorded comparison and counting
+protocols; agree new criteria before their measurements.
 
-## Access and data
+Use matched inputs, effective settings, and requested outputs for route
+comparisons. Maintain comparable resource conditions when evaluating operational
+effects, and exclude learning and development from intervention counts.
+Do not invent acquisition metadata or scientific parameters. Explicitly
+requested `pattern` and `ecalib` stages are supported runtime operations.
 
-Use project-owned code and explicitly authorized synthetic/public examples. Do not
-seek access to laboratory measurements, images, extraction code, storage, TALC,
-credentials or private links. Do not scan the home folder or adjacent workspaces.
-If material is unavailable, record the limitation rather than searching for it.
-These instructions and `.gitignore` are not enforced access controls.
+Keep the NumPy inverse independent of BART execution.
+`scripts/check_fourier_numpy.py` is restricted to its 64 × 64 single-channel
+fixture; this restriction does not describe the workflow's generic reader.
+`visualize_synthetic.py` imports its reader, and both scripts use the current
+working directory for input data. Preserve those interfaces unless a refactor
+is authorized.
 
-## Scientific checks
+## Data boundaries and disclosure
 
-Never infer missing masks, trajectories, dimension meanings, parameters or permission.
-Earlier Poisson/R=8/10-volumes/"200" details are historical and must not be assigned
-to current brain datasets without established correspondence. Current experimental
-inputs are author-reported `.cfl`/`.hdr` files; availability is not validation.
-Preserve historical evidence. Do not fabricate results, treat missing outputs as
-success or adjust tolerances merely to pass. Select and review the metric and
-calculation procedure before a preliminary quantitative comparison; that
-comparison may report observed differences without a tolerance or pass/fail
-classification. Agree any formal acceptance criteria before their test and
-operator-action counting rules before measuring operator intervention.
+Use reviewed project material and explicitly cleared synthetic/public inputs.
+Laboratory data and derivatives, DICOM, extraction code, credentials, private
+storage, and HPC access remain outside assistant access under the contract.
+Do not scan the home directory or adjacent workspaces. Instructions and
+`.gitignore` do not establish technical isolation.
 
-Keep the NumPy inverse independent of BART execution. The current reader and
-centering recipe support only the documented 64 × 64, single-channel fixture;
-do not silently generalize them. Use the same prepared synthetic inputs and
-equivalent effective configurations and requested outputs for a manual–automated
-comparison. Keep resource conditions comparable when measuring operational effects.
-Keep learning/development outside operational action measurements. Record failures.
-
-## Files and disclosure
-
-Keep both original scripts together in `scripts/`: visualization imports
-`read_bart_2d` from `check_fourier_numpy.py`. They use the current working directory
-for data. Preserve that behavior until a reviewed refactor.
-Identify missing original files before reproduction. Never fabricate replacement
-logs. Keep experimental BART files, DICOM images, extractor code, credentials,
-private storage and HPC access outside AI context. Record material AI assistance,
-corrections and actual checks in `AI_USE.md`.
+Write repository documentation, comments, reports, and commit messages in
+English; explain the work to Ricardo in Spanish. Record material AI assistance,
+corrections, and actual checks in [AI_USE.md](../AI_USE.md). Distinguish static
+review and proposed checks from executed verification.

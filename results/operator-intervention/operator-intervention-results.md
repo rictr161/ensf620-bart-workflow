@@ -5,8 +5,8 @@
 This report records the results of Task 9.5, **Calculate and review
 operator-intervention outcomes**, using Ricardo's reported executions and
 subsequent confirmations under the approved
-[operator-intervention protocol](./operator-intervention-protocol.md) and
-[recording checklist](./operator-intervention-checklist.md).
+[operator-intervention protocol](../../docs/operator-intervention-protocol.md)
+and [recording checklist](../../docs/operator-intervention-checklist.md).
 
 Across four paired synthetic cases, counted operator actions decreased from
 **26 for the prescribed manual procedures to 12 for the automated workflows**:
@@ -52,7 +52,7 @@ two decimal places; the workbook retains the unrounded calculations.
 ## 3. Results
 
 | Case | Manual, M | Automated, A | Difference, M − A | Reduction |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | Cartesian 2D | 5 | 3 | 2 | 40.00% |
 | Cartesian 3D | 5 | 3 | 2 | 40.00% |
 | Cartesian 3D CS original | 5 | 3 | 2 | 40.00% |
@@ -70,7 +70,7 @@ Each of the first three manual routes had the following five counted actions:
 1. Review the inputs, destination, route, and frozen settings before execution.
 2. Create the manual run directory through the separate directory block.
 3. Invoke BART for reconstruction.
-4. Launch the independent reconstruction-output check.
+4. Launch the reconstruction-output check as a separate operation.
 5. Review the final execution records.
 
 Each corresponding automated route had three counted actions:
@@ -86,11 +86,11 @@ procedure.
 ### 4.2 Extended multichannel case: eleven manual actions versus three automated actions
 
 | Manual action | Count |
-|---|---:|
+| --- | ---: |
 | Pre-run review | 1 |
 | Separate run-directory creation | 1 |
 | BART invocations: `pattern`, `ecalib`, and `pics` | 3 |
-| Independent checks: `CHK1`, `CHK2`, and `CHK3` | 3 |
+| Separately invoked checks: `CHK1`, `CHK2`, and `CHK3` | 3 |
 | Intermediate reviews: `MID1` and `MID2` | 2 |
 | Final review | 1 |
 | **Total** | **11** |
@@ -108,7 +108,7 @@ while the automated entry remained one invocation.
 ### 4.3 Totals by counted action category
 
 | Category | Manual | Automated |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Execution | 10 | 4 |
 | Check or review | 16 | 8 |
 | Separate configuration actions | 0 | 0 |
@@ -162,7 +162,7 @@ $HOME/bart-learning/bart-workflow-reconstructions/operator-intervention-measurem
 ```
 
 | Case directory | Manual run | Automated run |
-|---|---|---|
+| --- | --- | --- |
 | `cartesian-2d` | `manual-01/` | `automated-01/` |
 | `cartesian-3d` | `manual-01/` | `automated-01/` |
 | `cartesian-3d-cs-original` | `manual-01/` | `automated-01/` |
@@ -205,7 +205,7 @@ follow-up confirmations. ChatGPT consolidated the ledger into this report
 and workbook and verified their arithmetic. Creating these artifacts did
 not require a new BART reconstruction or a new measurement run.
 
-- [Approved measurement protocol](./operator-intervention-protocol.md)
-- [Measurement checklist](./operator-intervention-checklist.md)
+- [Approved measurement protocol](../../docs/operator-intervention-protocol.md)
+- [Measurement checklist](../../docs/operator-intervention-checklist.md)
 - [Calculation workbook](./operator-intervention-results.xlsx)
-- [Project task list](../tasks/tasks-bart-reconstruction-workflow.md)
+- [Project task list](../../tasks/tasks-bart-reconstruction-workflow.md)
